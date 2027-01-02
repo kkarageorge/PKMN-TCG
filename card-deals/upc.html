@@ -1,6 +1,80 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#121019"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Card Deals · 30th UPC</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#DDE2E8"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1F2A3A"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<style>
+/* house header bar (kk-software-ui, 29-Dec-2026): 56px, white, 1px line, menu button at the LEFT end on phones */
+.hk-bar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:10px;height:56px;box-sizing:border-box;
+  padding:0 12px 0 4px;background:#FFFFFF;border-bottom:1px solid #D1D1D1;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif}
+.hk-menu,.hk-x{display:flex;flex:0 0 auto;width:44px;height:44px;align-items:center;justify-content:center;border:0;border-radius:8px;
+  background:none;color:#242424;cursor:pointer;touch-action:manipulation;user-select:none;padding:0}
+.hk-menu svg,.hk-x svg{width:26px;height:26px}
+.hk-menu:active,.hk-x:active{background:#F0F0F0}
+.hk-brand{display:flex;align-items:center;gap:8px;color:#242424;font-size:19px;font-weight:700;text-decoration:none;white-space:nowrap}
+.hk-brand img{width:28px;height:28px;border-radius:20%;display:block}
+.hk-where{margin-left:auto;font-size:15px;color:#424242;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hk-tabs{display:none;gap:4px;margin-left:16px;height:100%}
+.hk-tabs a,.hk-tabs button{display:flex;align-items:center;height:100%;padding:0 12px;box-sizing:border-box;border:0;background:none;
+  font:400 15px Arial,"Helvetica Neue",Helvetica,sans-serif;color:#242424;text-decoration:none;cursor:pointer;border-bottom:3px solid transparent}
+.hk-tabs [aria-current="page"]{font-weight:700;border-bottom-color:#0F548C}
+.hk-veil{display:none;position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.35)}
+.hk-veil.open{display:block}
+.hk-drawer{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;z-index:71;width:min(300px,82vw);background:#FFFFFF;
+  color:#242424;box-shadow:2px 0 14px rgba(0,0,0,.25);transform:translateX(-105%);visibility:hidden;
+  transition:transform .2s ease-out,visibility 0s linear .2s;padding:6px 0 calc(16px + env(safe-area-inset-bottom,0px));
+  overscroll-behavior:contain;overflow-y:auto;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif}
+.hk-drawer.open{transform:none;visibility:visible;transition:transform .2s ease-out}
+.hk-dhead{display:flex;align-items:center;gap:8px;padding:0 18px 6px 4px;height:50px;font-size:19px;font-weight:700;border-bottom:1px solid #D1D1D1;color:#242424}
+.hk-dhead img{width:28px;height:28px;border-radius:20%}
+.hk-grp{padding:14px 18px 4px;font-size:13px;color:#616161}
+.hk-it{display:flex;align-items:center;width:100%;min-height:52px;padding:0 18px;box-sizing:border-box;border:0;background:none;color:#242424;
+  font:400 15px Arial,"Helvetica Neue",Helvetica,sans-serif;text-align:left;text-decoration:none;cursor:pointer}
+.hk-it[aria-current="page"]{font-weight:700;background:#E6E6E6;box-shadow:inset 4px 0 0 #242424}
+@media (min-width:601px){.hk-menu,.hk-where{display:none}.hk-tabs{display:flex}.hk-bar{padding-left:16px}}
+@media (prefers-color-scheme:dark){
+  .hk-bar,.hk-drawer{background:#2F2F2F;border-color:#555555;color:#F2F2F2}
+  .hk-menu,.hk-x,.hk-it,.hk-tabs a,.hk-tabs button{color:#F2F2F2}.hk-brand,.hk-dhead{color:#F2F2F2}.hk-where{color:#ADADAD}
+  .hk-grp{color:#ADADAD}.hk-it[aria-current="page"]{background:#3D3D3D;box-shadow:inset 4px 0 0 #F2F2F2}
+  .hk-tabs [aria-current="page"]{border-bottom-color:#7FB6E6}.hk-menu:active,.hk-x:active{background:#3D3D3D}.hk-dhead{border-color:#555555}}
+@media (prefers-reduced-motion:reduce){.hk-drawer,.hk-drawer.open{transition:none}}
+body{margin:0}
+</style><header class="hk-bar"><button type="button" class="hk-menu" aria-label="Menu" aria-expanded="false" aria-controls="hk-drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><a class="hk-brand" href="./"><img src="icon-192.png" alt=""><span>Card Deals</span></a><nav class="hk-tabs" aria-label="Pages"><a class="hk-tab" href="./">Cards</a><a class="hk-tab" href="boxes.html">Booster Packs</a><a class="hk-tab" href="upc.html" aria-current="page">30th UPC</a></nav><span class="hk-where">30th UPC</span></header><div class="hk-veil"></div><nav class="hk-drawer" id="hk-drawer" aria-label="Menu" aria-hidden="true"><div class="hk-dhead"><button type="button" class="hk-x" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><img src="icon-192.png" alt=""><span>Card Deals</span></div><a class="hk-it" href="./">Cards</a><a class="hk-it" href="boxes.html">Booster Packs</a><a class="hk-it" href="upc.html" aria-current="page">30th UPC</a></nav>
+<script>
+(function(){
+  var btn=document.querySelector(".hk-menu"),dr=document.querySelector(".hk-drawer"),veil=document.querySelector(".hk-veil");
+  if(!btn||!dr)return;
+  function open(){if(!(history.state&&history.state.hk))history.pushState({hk:1},"",location.href);
+    dr.classList.add("open");veil.classList.add("open");dr.setAttribute("aria-hidden","false");btn.setAttribute("aria-expanded","true");
+    var f=dr.querySelector('[aria-current="page"]')||dr.querySelector(".hk-it");if(f)f.focus();}
+  function shut(){dr.classList.remove("open");veil.classList.remove("open");dr.setAttribute("aria-hidden","true");btn.setAttribute("aria-expanded","false");}
+  // Back closes the drawer before it leaves the app (kk-software-ui, 31-Dec-2026)
+  function close(){if(history.state&&history.state.hk){history.back();}else{shut();}btn.focus();}
+  window.addEventListener("popstate",function(){if(dr.classList.contains("open"))shut();});
+  btn.addEventListener("click",open);veil.addEventListener("click",close);dr.querySelector(".hk-x").addEventListener("click",close);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&dr.classList.contains("open"))close();});
+  dr.addEventListener("click",function(e){var a=e.target.closest(".hk-it");if(!a)return;
+    if(a.tagName==="BUTTON"){e.preventDefault();var t=a.dataset.tab;if(history.state&&history.state.hk){history.back();}shut();if(window.hkGo)window.hkGo(t);}
+    else{shut();}});
+  // swipe in from the left edge opens it
+  var sx=null;document.addEventListener("touchstart",function(e){var t=e.touches[0];sx=(t.clientX<24&&!dr.classList.contains("open"))?t.clientX:null;},{passive:true});
+  document.addEventListener("touchend",function(e){if(sx===null)return;var t=e.changedTouches[0];if(t.clientX-sx>60)open();sx=null;},{passive:true});
+})();
+</script>
+<script>
+(function(){
+  function root(){return window.hkRoot?window.hkRoot():document;}
+  function hit(){var h=decodeURIComponent((location.hash||"").slice(1));if(!h)return;var r=root(),el=null;
+    if(h.indexOf("c-")===0){el=r.getElementById?r.getElementById(h):r.querySelector("#"+CSS.escape(h));
+      if(el&&el.closest("[hidden]")){var all=r.querySelector('.setfilter [data-f="all"]');if(all)all.click();}
+      if(el){var d=el.querySelector("details");if(d)d.open=true;}}
+    else if(h.indexOf("s-")===0){var chip=r.querySelector('.setfilter [data-f="'+h.slice(2)+'"]');if(chip){chip.click();el=r.querySelector(".setfilter");}}
+    else if(h.indexOf("set-")===0){var code=h.slice(4).toLowerCase();
+      el=[].slice.call(r.querySelectorAll('.box[data-code="'+code+'"]')).filter(function(b){return !b.closest("[hidden]");})[0]||null;}
+    if(!el)return;if(el.classList.contains("setfilter")){window.scrollTo(0,0);return;}[].forEach.call(r.querySelectorAll(".hk-hit"),function(x){x.classList.remove("hk-hit");});
+    el.classList.add("hk-hit");var bar=document.querySelector(".hk-bar"),y=el.getBoundingClientRect().top+window.scrollY-(bar?bar.offsetHeight:0)-12;
+    window.scrollTo(0,Math.max(0,y));}
+  window.hkDeepLink=hit;
+  window.addEventListener("hashchange",hit);
+  if(document.readyState==="complete")setTimeout(hit,0);else window.addEventListener("load",function(){setTimeout(hit,0);});
+})();
+</script><title>Card Deals · 30th UPC</title>
 <style>
 :root {
   --bg: #f6f5f9; --surface: #ffffff; --fg: #1b1924; --muted: #615d72; --line: #e2dfea;
@@ -21,58 +95,130 @@
 body { background: var(--bg); color: var(--fg); font: 15px/1.5 var(--body); }
 .wrap { max-width: 760px; margin: 0 auto; padding-inline: 16px; padding-block: 28px 48px; display: grid; gap: 22px; }
 h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
-h1 { font-size: clamp(1.7rem, 5vw, 2.3rem); font-weight: 800; letter-spacing: -0.01em; }
-h2 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); font-weight: 700; }
-h3 { font-size: 1.05rem; font-weight: 700; }
+h1 { font-size: 20px; font-weight: 700; letter-spacing: 0; }
+h2 { font-size: 13px; text-transform: none; letter-spacing: 0; color: var(--muted); font-weight: 700; }
+h3 { font-size: 15px; font-weight: 700; }
 a { color: var(--accent); text-underline-offset: 2px; }
 .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-.muted, .eyebrow { color: var(--muted); font-size: 0.85rem; }
+.muted, .eyebrow { color: var(--muted); font-size: 13px; }
 .head { display: grid; gap: 6px; }
 .summary { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline; padding-block: 14px; border-block: 1px solid var(--line); }
 .summary .k { display: grid; }
-.summary .k span:first-child { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-.big { font-family: var(--display); font-size: 2.2rem; font-weight: 800; }
+.summary .k span:first-child { font-size: 13px; text-transform: none; letter-spacing: 0; color: var(--muted); }
+.big { font-family: var(--display); font-size: 20px; font-weight: 700; }
 .list { display: grid; gap: 12px; }
 .box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px; min-width: 0; }
 .box header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: start; }
-.rank { width: 28px; height: 28px; border-radius: 50%; background: var(--bg); border: 1px solid var(--line); display: grid; place-items: center; font-size: 0.8rem; color: var(--muted); }
+.rank { width: 28px; height: 28px; border-radius: 50%; background: var(--bg); border: 1px solid var(--line); display: grid; place-items: center; font-size: 13px; color: var(--muted); }
 .box.top .rank { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .t { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
 .pp { display: grid; justify-items: end; }
-.pp b { font-size: 1.25rem; }
-.pp span { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
-.cost { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 0.88rem; color: var(--muted); }
-.cost .tot { color: var(--fg); font-weight: 500; }
+.pp b { font-size: 20px; }
+.pp span { font-size: 13px; color: var(--muted); text-transform: none; letter-spacing: 0; }
+.cost { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; color: var(--muted); }
+.cost .tot { color: var(--fg); font-weight: 400; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; align-items: center; }
-.tag { font-size: 0.72rem; padding: 1px 8px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); color: var(--muted); }
+.tag { font-size: 13px; padding: 1px 8px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); color: var(--muted); }
 .tag.pre { background: var(--ok-bg); color: var(--ok); border-color: transparent; }
 .tag.good { background: var(--good-bg); color: var(--good); border-color: transparent; }
-.delta { font-size: 0.78rem; color: var(--muted); }
+.delta { font-size: 13px; color: var(--muted); }
 .delta.down { color: var(--good); } .delta.up { color: var(--high); }
-details summary { cursor: pointer; font-size: 0.85rem; color: var(--muted); }
-details ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 0.88rem; }
+details summary { cursor: pointer; font-size: 13px; color: var(--muted); }
+details ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 13px; }
 details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; overflow-wrap: anywhere; }
-.code { font: 500 0.72rem var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; vertical-align: 2px; margin-left: 4px; white-space: nowrap; }
+.code { font: 400 13px var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; vertical-align: 2px; margin-left: 4px; white-space: nowrap; }
 .box.empty { opacity: 0.8; }
 .hot { background: var(--good-bg); border-radius: 10px; padding: 14px 16px; display: grid; gap: 8px; }
 .hot h2 { color: var(--good); }
-.hot ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 0.88rem; }
+.hot ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 13px; }
 .hot li, details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; overflow-wrap: anywhere; }
-.kind { font-size: 0.85rem; font-weight: 500; }
-.era { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
-.viewby { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.85rem; color: var(--muted); }
-.viewby button { font: 500 0.88rem var(--body); padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.kind { font-size: 13px; font-weight: 400; }
+.era { font-size: 13px; text-transform: none; letter-spacing: 0; color: var(--muted); font-weight: 700; }
+.viewby { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+.viewby button { font: 400 13px var(--body); padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
 .viewby button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .viewby button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .eras { display: grid; gap: 26px; }
 .era-group { display: grid; gap: 10px; }
 .era-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; }
-.notes { font-size: 0.85rem; color: var(--muted); display: grid; gap: 6px; }
+.notes { font-size: 13px; color: var(--muted); display: grid; gap: 6px; }
 .notes ul { margin: 0; padding-left: 18px; }
-.err { background: var(--high-bg); color: var(--high); border-radius: 8px; padding: 10px 14px; font-size: 0.85rem; }
+.err { background: var(--high-bg); color: var(--high); border-radius: 8px; padding: 10px 14px; font-size: 13px; }
+
+/* house tokens (kk-software-ui / Numbat tokens.css v1). :root:root:root outranks the pages' old token blocks */
+:root:root:root{
+  --t-main:20px; --t-body:15px; --t-quiet:13px;
+  --bg:#FAFAFA; --card:#FFFFFF; --ink:#242424; --quiet:#616161; --head:#F0F0F0; --select:#E6E6E6; --line:#D1D1D1;
+  --action:#0F548C; --on-action:#FFFFFF; --danger:#B42318; --ok:#1A7F37; --bal:#1F4A7D;
+  --shadow:0 1px 2px rgba(0,0,0,.14), 0 0 2px rgba(0,0,0,.12);
+  /* the pages' own names, pointed at the house tokens */
+  --surface:var(--card); --fg:var(--ink); --muted:var(--quiet); --accent:var(--action); --on-accent:var(--on-action);
+  --good:var(--ink); --good-bg:var(--head); --ok-bg:var(--head); --high:var(--danger); --high-bg:var(--card);
+  --display:Arial,"Helvetica Neue",Helvetica,sans-serif; --body:var(--display); --mono:var(--display);
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme: dark){:root:root:root{
+  --bg:#1B1B1B; --card:#2F2F2F; --ink:#F2F2F2; --quiet:#ADADAD; --head:#262626; --select:#3D3D3D; --line:#555555;
+  --action:#7FB6E6; --on-action:#1A1A1A; --danger:#FF8A7A; --ok:#6FD38A; --bal:#7FB3E3;
+}}
+
+/* house overrides: three sizes, two weights, one job per colour */
+body{font:var(--t-body)/1.5 var(--body);background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent}
+.num{font-family:var(--body);font-variant-numeric:tabular-nums}
+.wrap{max-width:760px}
+h1,h2{font-size:var(--t-main)!important;font-weight:700!important;color:var(--ink)!important;text-transform:none!important;letter-spacing:0!important}
+h3{font-size:var(--t-body)!important;font-weight:700!important;color:var(--ink)}
+.eyebrow,.muted,.small,.notes,.split,.cset,.dsell,.era,.delta,.code,.tag,.pill,.summary .k span:first-child,.pp span,.cost{font-size:var(--t-quiet)}
+.big,.landed,.pp b{font-size:var(--t-main)!important;font-weight:700!important;color:var(--ink)}
+a{color:var(--action)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--action)!important;outline-offset:2px}
+/* cards and panels: white, soft shadow, no heavy borders */
+.parcel,.box,.refresh,.hot{background:var(--card)!important;border:0!important;border-radius:8px!important;box-shadow:var(--shadow)}
+.summary{border-block:1px solid var(--line)}
+/* deal status: words carry it, colour only for the one that needs attention */
+.pill{background:none!important;padding:0!important;border-radius:0;font-weight:400}
+.pill.good{color:var(--ink)!important;font-weight:700}
+.pill.ok,.pill.flat{color:var(--quiet)!important}
+.pill.high{color:var(--danger)!important}
+.save,.delta.down,.delta.up{color:var(--ink)!important}
+.overrate{color:var(--danger)!important}
+.offer{font-weight:700;font-size:var(--t-quiet)}
+.deals a{background:var(--card)!important;box-shadow:var(--shadow);border-radius:8px!important}
+.deals .dname{font-weight:700}.deals .dpct{color:var(--ink)!important;font-weight:700}.deals .num{font-weight:400}
+.others li.pick{background:var(--select)!important;box-shadow:inset 4px 0 0 var(--ink)}
+.others li.hdr{color:var(--ink)!important;font-weight:700;font-size:var(--t-quiet)}
+.others .src{color:var(--quiet)}.others .tot{font-weight:700}
+.thumb img,.miss img{box-shadow:none;border:1px solid var(--line)}
+/* buttons: 6px radius, 15px, the picked one is --select with bold ink (never the action fill) */
+.card .view{font-size:var(--t-body)!important;font-weight:400!important;border-radius:6px!important;min-height:44px!important;border-color:var(--action)!important;color:var(--action)!important;background:var(--card)!important}
+.setfilter button,.viewby button{font:400 var(--t-body) var(--body)!important;border-radius:6px!important;min-height:44px;border:1px solid var(--line)!important;background:var(--card)!important;color:var(--ink)!important;touch-action:manipulation;user-select:none}
+.setfilter button[aria-pressed="true"],.viewby button[aria-pressed="true"]{background:var(--select)!important;border-color:var(--ink)!important;color:var(--ink)!important;font-weight:700!important}
+.setfilter button span,.setfilter button[aria-pressed="true"] span{color:var(--quiet)!important;opacity:1!important;font-family:var(--body)}
+.viewby{font-size:var(--t-body)}.viewby>span{color:var(--quiet)}
+.card summary,.more{color:var(--ink)!important;font-size:var(--t-body)!important;font-weight:400!important}
+details[open] .more{font-size:0!important}details[open] .more::before{font-size:var(--t-body)!important}details[open] .more::after{font-size:var(--t-body)}
+details summary{font-size:var(--t-body)!important;color:var(--ink)!important;min-height:44px;display:flex;align-items:center}
+.rank{background:var(--head)!important;border:0!important;color:var(--ink)!important;font-size:var(--t-quiet)!important}
+.box.top .rank{background:var(--select)!important;color:var(--ink)!important;font-weight:700;box-shadow:inset 0 0 0 2px var(--ink)}
+.tag,.tag.pre,.tag.good{background:var(--head)!important;color:var(--ink)!important;border:0!important;border-radius:4px!important}
+.code{color:var(--quiet);border-color:var(--line)}
+.kind{font-weight:400}.cname{font-weight:700}
+.hot h2{color:var(--ink)!important}
+.summary b{font-weight:400}
+.err{background:var(--card)!important;color:var(--danger)!important;box-shadow:inset 4px 0 0 var(--danger)}
+.notes b,.others b,.small b{font-weight:700;color:var(--ink)}
+.era{font-weight:400!important;color:var(--quiet)}
+.setfilter button[aria-pressed="true"] span{font-weight:400}
+svg .line{stroke:var(--bal)}svg .area{fill:var(--bal)}svg .dot{fill:var(--bal)}
+/* a deep link (from Kookaburra) shows what it points at: the picked-row look */
+.card.hk-hit .row,.box.hk-hit{background:var(--select)!important;box-shadow:inset 4px 0 0 var(--ink)!important;border-radius:8px}
+.card:target .row{outline:0}
+@media (hover:hover) and (pointer:fine){.card .view:hover{background:var(--head)!important;color:var(--action)!important}
+  .setfilter button:hover,.viewby button:hover{background:var(--head)!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <div class="wrap">
-  <div class="head"><h1>30th UPC</h1>
+  <div class="head"><h1>30th Celebration UPC</h1>
     <span class="eyebrow">Pokemon 30th Celebration Ultra-Premium Collection, Day (Espeon) and Night (Umbreon) editions. Checked Sat 2 Jan, 5:15am Perth.</span></div>
   <style>.upc .box header{grid-template-columns:minmax(0,1fr) auto}.upc .t{min-width:0;overflow-wrap:anywhere}.upc .cost{gap:4px 14px}.upc li{display:grid;gap:2px}.upc li .num{overflow-wrap:anywhere}</style><section class="era-group upc"><div class="era-head"><h2>30th Celebration UPC</h2>
   <span class="muted">Cheapest sealed English Ultra-Premium Collection per edition, landed to 6103, on eBay AU and the AU stores checked.
@@ -94,4 +240,4 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <div class="cost num"><span>Price $655.50</span><span>Postage $9.00</span><span class="tot">Retail $360.00</span></div>
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/407436990645" target="_blank" rel="noopener">eBay dylainscollectible</a></span><span class="num"><b>$665.49</b> · $650.30 + $15.19 · +$305.49 vs retail</span></li><li><span><a href="https://www.ebay.com.au/itm/377783139654" target="_blank" rel="noopener">eBay trainer-rob</a></span><span class="num"><b>$674.85</b> · $664.86 + $9.99 · +$314.85 vs retail</span></li><li><span><a href="https://www.ebay.com.au/itm/128250382197" target="_blank" rel="noopener">eBay zen.collectables</a></span><span class="num"><b>$686.70</b> · $686.70 + $0.00 · +$326.70 vs retail</span></li><li><span><a href="https://www.ebay.com.au/itm/407432242758" target="_blank" rel="noopener">eBay apaccollectibles</a></span><span class="num"><b>$688.61</b> · $670.79 + $17.82 · +$328.61 vs retail</span></li></ul></details>
 </article></div><details open><summary>Auctions ending within 48h, under the cheapest Buy It Now (1)</summary><ul><li><span><b>Day</b> · <a href="https://www.ebay.com.au/itm/138033293942" target="_blank" rel="noopener">eBay djd.collective</a> <span class="muted">10 bids · ends Sun 8:35am</span></span><span class="num"><b>$531.32</b> · bid $485.30 + $16.20 · max bid <b>$581.72</b></span></li></ul></details></section>
-</div><style>.apptabs{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:center;gap:8px;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));background:var(--surface,#1c1926);border-top:1px solid var(--line,#2e2a3b);font:600 14px/1 "IBM Plex Sans",system-ui,sans-serif}.apptabs a{flex:1;max-width:220px;text-align:center;padding:11px 6px;white-space:nowrap;border-radius:8px;text-decoration:none;color:var(--muted,#a29db5)}.apptabs a[aria-current]{background:var(--accent,#a995ff);color:var(--on-accent,#121019)}body{padding-bottom:72px}</style><nav class="apptabs" aria-label="Pages"><a href="./">Cards</a><a href="boxes.html">Booster packs</a><a href="upc.html" aria-current="page">30th UPC</a></nav><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script></body></html>
+</div><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script></body></html>
