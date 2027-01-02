@@ -1,5 +1,5 @@
 // Network first so the daily page is always fresh; the last copy opens offline.
-const CACHE = "card-deals-v5";  // bump on every look or file change
+const CACHE = "card-deals-v6";  // bump on every look or file change
 self.addEventListener("install", e => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {
