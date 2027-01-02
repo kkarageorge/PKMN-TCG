@@ -1,6 +1,80 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#121019"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Card Deals · Booster packs</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#DDE2E8"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1F2A3A"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<style>
+/* house header bar (kk-software-ui, 29-Dec-2026): 56px, white, 1px line, menu button at the LEFT end on phones */
+.hk-bar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:10px;height:56px;box-sizing:border-box;
+  padding:0 12px 0 4px;background:#FFFFFF;border-bottom:1px solid #D1D1D1;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif}
+.hk-menu,.hk-x{display:flex;flex:0 0 auto;width:44px;height:44px;align-items:center;justify-content:center;border:0;border-radius:8px;
+  background:none;color:#242424;cursor:pointer;touch-action:manipulation;user-select:none;padding:0}
+.hk-menu svg,.hk-x svg{width:26px;height:26px}
+.hk-menu:active,.hk-x:active{background:#F0F0F0}
+.hk-brand{display:flex;align-items:center;gap:8px;color:#0B4F52;font-size:19px;font-weight:700;text-decoration:none;white-space:nowrap}
+.hk-brand img{width:28px;height:28px;border-radius:20%;display:block}
+.hk-where{margin-left:auto;font-size:15px;color:#424242;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hk-tabs{display:none;gap:4px;margin-left:16px;height:100%}
+.hk-tabs a,.hk-tabs button{display:flex;align-items:center;height:100%;padding:0 12px;box-sizing:border-box;border:0;background:none;
+  font:400 15px Arial,"Helvetica Neue",Helvetica,sans-serif;color:#242424;text-decoration:none;cursor:pointer;border-bottom:3px solid transparent}
+.hk-tabs [aria-current="page"]{font-weight:700;border-bottom-color:#0F548C}
+.hk-veil{display:none;position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.35)}
+.hk-veil.open{display:block}
+.hk-drawer{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;z-index:71;width:min(300px,82vw);background:#FFFFFF;
+  color:#242424;box-shadow:2px 0 14px rgba(0,0,0,.25);transform:translateX(-105%);visibility:hidden;
+  transition:transform .2s ease-out,visibility 0s linear .2s;padding:6px 0 calc(16px + env(safe-area-inset-bottom,0px));
+  overscroll-behavior:contain;overflow-y:auto;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif}
+.hk-drawer.open{transform:none;visibility:visible;transition:transform .2s ease-out}
+.hk-dhead{display:flex;align-items:center;gap:8px;padding:0 18px 6px 4px;height:50px;font-size:19px;font-weight:700;border-bottom:1px solid #D1D1D1;color:#0B4F52}
+.hk-dhead img{width:28px;height:28px;border-radius:20%}
+.hk-grp{padding:14px 18px 4px;font-size:13px;color:#616161}
+.hk-it{display:flex;align-items:center;width:100%;min-height:52px;padding:0 18px;box-sizing:border-box;border:0;background:none;color:#242424;
+  font:400 15px Arial,"Helvetica Neue",Helvetica,sans-serif;text-align:left;text-decoration:none;cursor:pointer}
+.hk-it[aria-current="page"]{font-weight:700;background:#E6E6E6;box-shadow:inset 4px 0 0 #242424}
+@media (min-width:601px){.hk-menu,.hk-where{display:none}.hk-tabs{display:flex}.hk-bar{padding-left:16px}}
+@media (prefers-color-scheme:dark){
+  .hk-bar,.hk-drawer{background:#2F2F2F;border-color:#555555;color:#F2F2F2}
+  .hk-menu,.hk-x,.hk-it,.hk-tabs a,.hk-tabs button{color:#F2F2F2}.hk-brand,.hk-dhead{color:#F2F2F2}.hk-where{color:#ADADAD}
+  .hk-grp{color:#ADADAD}.hk-it[aria-current="page"]{background:#3D3D3D;box-shadow:inset 4px 0 0 #F2F2F2}
+  .hk-tabs [aria-current="page"]{border-bottom-color:#7FB6E6}.hk-menu:active,.hk-x:active{background:#3D3D3D}.hk-dhead{border-color:#555555}}
+@media (prefers-reduced-motion:reduce){.hk-drawer,.hk-drawer.open{transition:none}}
+body{margin:0}
+</style><header class="hk-bar"><button type="button" class="hk-menu" aria-label="Menu" aria-expanded="false" aria-controls="hk-drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><a class="hk-brand" href="./"><img src="icon-192.png" alt=""><span>Bowerbird</span></a><nav class="hk-tabs" aria-label="Pages"><a class="hk-tab" href="./">Cards</a><a class="hk-tab" href="boxes.html" aria-current="page">Booster Packs</a><a class="hk-tab" href="upc.html">30th UPC</a></nav><span class="hk-where">Booster Packs</span></header><div class="hk-veil"></div><nav class="hk-drawer" id="hk-drawer" aria-label="Menu" aria-hidden="true"><div class="hk-dhead"><button type="button" class="hk-x" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><img src="icon-192.png" alt=""><span>Bowerbird</span></div><a class="hk-it" href="./">Cards</a><a class="hk-it" href="boxes.html" aria-current="page">Booster Packs</a><a class="hk-it" href="upc.html">30th UPC</a></nav>
+<script>
+(function(){
+  var btn=document.querySelector(".hk-menu"),dr=document.querySelector(".hk-drawer"),veil=document.querySelector(".hk-veil");
+  if(!btn||!dr)return;
+  function open(){if(!(history.state&&history.state.hk))history.pushState({hk:1},"",location.href);
+    dr.classList.add("open");veil.classList.add("open");dr.setAttribute("aria-hidden","false");btn.setAttribute("aria-expanded","true");
+    var f=dr.querySelector('[aria-current="page"]')||dr.querySelector(".hk-it");if(f)f.focus();}
+  function shut(){dr.classList.remove("open");veil.classList.remove("open");dr.setAttribute("aria-hidden","true");btn.setAttribute("aria-expanded","false");}
+  // Back closes the drawer before it leaves the app (kk-software-ui, 31-Dec-2026)
+  function close(){if(history.state&&history.state.hk){history.back();}else{shut();}btn.focus();}
+  window.addEventListener("popstate",function(){if(dr.classList.contains("open"))shut();});
+  btn.addEventListener("click",open);veil.addEventListener("click",close);dr.querySelector(".hk-x").addEventListener("click",close);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&dr.classList.contains("open"))close();});
+  dr.addEventListener("click",function(e){var a=e.target.closest(".hk-it");if(!a)return;
+    if(a.tagName==="BUTTON"){e.preventDefault();var t=a.dataset.tab;if(history.state&&history.state.hk){history.back();}shut();if(window.hkGo)window.hkGo(t);}
+    else{shut();}});
+  // swipe in from the left edge opens it
+  var sx=null;document.addEventListener("touchstart",function(e){var t=e.touches[0];sx=(t.clientX<24&&!dr.classList.contains("open"))?t.clientX:null;},{passive:true});
+  document.addEventListener("touchend",function(e){if(sx===null)return;var t=e.changedTouches[0];if(t.clientX-sx>60)open();sx=null;},{passive:true});
+})();
+</script>
+<script>
+(function(){
+  function root(){return window.hkRoot?window.hkRoot():document;}
+  function hit(){var h=decodeURIComponent((location.hash||"").slice(1));if(!h)return;var r=root(),el=null;
+    if(h.indexOf("c-")===0){el=r.getElementById?r.getElementById(h):r.querySelector("#"+CSS.escape(h));
+      if(el&&el.closest("[hidden]")){var all=r.querySelector('.setfilter [data-f="all"]');if(all)all.click();}
+      if(el){var d=el.querySelector("details");if(d)d.open=true;}}
+    else if(h.indexOf("s-")===0){var chip=r.querySelector('.setfilter [data-f="'+h.slice(2)+'"]');if(chip){chip.click();el=r.querySelector(".setfilter");}}
+    else if(h.indexOf("set-")===0){var code=h.slice(4).toLowerCase();
+      el=[].slice.call(r.querySelectorAll('.box[data-code="'+code+'"]')).filter(function(b){return !b.closest("[hidden]");})[0]||null;}
+    if(!el)return;if(el.classList.contains("setfilter")){window.scrollTo(0,0);return;}[].forEach.call(r.querySelectorAll(".hk-hit"),function(x){x.classList.remove("hk-hit");});
+    el.classList.add("hk-hit");var bar=document.querySelector(".hk-bar"),y=el.getBoundingClientRect().top+window.scrollY-(bar?bar.offsetHeight:0)-12;
+    window.scrollTo(0,Math.max(0,y));}
+  window.hkDeepLink=hit;
+  window.addEventListener("hashchange",hit);
+  if(document.readyState==="complete")setTimeout(hit,0);else window.addEventListener("load",function(){setTimeout(hit,0);});
+})();
+</script><title>Bowerbird · Booster Packs</title>
 <style>
 :root {
   --bg: #f6f5f9; --surface: #ffffff; --fg: #1b1924; --muted: #615d72; --line: #e2dfea;
@@ -21,59 +95,131 @@
 body { background: var(--bg); color: var(--fg); font: 15px/1.5 var(--body); }
 .wrap { max-width: 760px; margin: 0 auto; padding-inline: 16px; padding-block: 28px 48px; display: grid; gap: 22px; }
 h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
-h1 { font-size: clamp(1.7rem, 5vw, 2.3rem); font-weight: 800; letter-spacing: -0.01em; }
-h2 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); font-weight: 700; }
-h3 { font-size: 1.05rem; font-weight: 700; }
+h1 { font-size: 20px; font-weight: 700; letter-spacing: 0; }
+h2 { font-size: 13px; text-transform: none; letter-spacing: 0; color: var(--muted); font-weight: 700; }
+h3 { font-size: 15px; font-weight: 700; }
 a { color: var(--accent); text-underline-offset: 2px; }
 .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-.muted, .eyebrow { color: var(--muted); font-size: 0.85rem; }
+.muted, .eyebrow { color: var(--muted); font-size: 13px; }
 .head { display: grid; gap: 6px; }
 .summary { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline; padding-block: 14px; border-block: 1px solid var(--line); }
 .summary .k { display: grid; }
-.summary .k span:first-child { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-.big { font-family: var(--display); font-size: 2.2rem; font-weight: 800; }
+.summary .k span:first-child { font-size: 13px; text-transform: none; letter-spacing: 0; color: var(--muted); }
+.big { font-family: var(--display); font-size: 20px; font-weight: 700; }
 .list { display: grid; gap: 12px; }
 .box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px; min-width: 0; }
 .box header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: start; }
-.rank { width: 28px; height: 28px; border-radius: 50%; background: var(--bg); border: 1px solid var(--line); display: grid; place-items: center; font-size: 0.8rem; color: var(--muted); }
+.rank { width: 28px; height: 28px; border-radius: 50%; background: var(--bg); border: 1px solid var(--line); display: grid; place-items: center; font-size: 13px; color: var(--muted); }
 .box.top .rank { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .t { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
 .pp { display: grid; justify-items: end; }
-.pp b { font-size: 1.25rem; }
-.pp span { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
-.cost { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 0.88rem; color: var(--muted); }
-.cost .tot { color: var(--fg); font-weight: 500; }
+.pp b { font-size: 20px; }
+.pp span { font-size: 13px; color: var(--muted); text-transform: none; letter-spacing: 0; }
+.cost { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; color: var(--muted); }
+.cost .tot { color: var(--fg); font-weight: 400; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; align-items: center; }
-.tag { font-size: 0.72rem; padding: 1px 8px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); color: var(--muted); }
+.tag { font-size: 13px; padding: 1px 8px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); color: var(--muted); }
 .tag.pre { background: var(--ok-bg); color: var(--ok); border-color: transparent; }
 .tag.good { background: var(--good-bg); color: var(--good); border-color: transparent; }
-.delta { font-size: 0.78rem; color: var(--muted); }
+.delta { font-size: 13px; color: var(--muted); }
 .delta.down { color: var(--good); } .delta.up { color: var(--high); }
-details summary { cursor: pointer; font-size: 0.85rem; color: var(--muted); }
-details ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 0.88rem; }
+details summary { cursor: pointer; font-size: 13px; color: var(--muted); }
+details ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 13px; }
 details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; overflow-wrap: anywhere; }
-.code { font: 500 0.72rem var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; vertical-align: 2px; margin-left: 4px; white-space: nowrap; }
+.code { font: 400 13px var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; vertical-align: 2px; margin-left: 4px; white-space: nowrap; }
 .box.empty { opacity: 0.8; }
 .hot { background: var(--good-bg); border-radius: 10px; padding: 14px 16px; display: grid; gap: 8px; }
 .hot h2 { color: var(--good); }
-.hot ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 0.88rem; }
+.hot ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 13px; }
 .hot li, details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; overflow-wrap: anywhere; }
-.kind { font-size: 0.85rem; font-weight: 500; }
-.era { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
-.viewby { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.85rem; color: var(--muted); }
-.viewby button { font: 500 0.88rem var(--body); padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.kind { font-size: 13px; font-weight: 400; }
+.era { font-size: 13px; text-transform: none; letter-spacing: 0; color: var(--muted); font-weight: 700; }
+.viewby { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+.viewby button { font: 400 13px var(--body); padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
 .viewby button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .viewby button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .eras { display: grid; gap: 26px; }
 .era-group { display: grid; gap: 10px; }
 .era-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; }
-.notes { font-size: 0.85rem; color: var(--muted); display: grid; gap: 6px; }
+.notes { font-size: 13px; color: var(--muted); display: grid; gap: 6px; }
 .notes ul { margin: 0; padding-left: 18px; }
-.err { background: var(--high-bg); color: var(--high); border-radius: 8px; padding: 10px 14px; font-size: 0.85rem; }
+.err { background: var(--high-bg); color: var(--high); border-radius: 8px; padding: 10px 14px; font-size: 13px; }
+
+/* house tokens (kk-software-ui / Numbat tokens.css v1). :root:root:root outranks the pages' old token blocks */
+:root:root:root{
+  --t-main:20px; --t-body:15px; --t-quiet:13px;
+  --bg:#FAFAFA; --card:#FFFFFF; --ink:#242424; --quiet:#616161; --head:#F0F0F0; --select:#E6E6E6; --line:#D1D1D1;
+  --action:#0F548C; --on-action:#FFFFFF; --danger:#B42318; --ok:#1A7F37; --bal:#1F4A7D;
+  --shadow:0 1px 2px rgba(0,0,0,.14), 0 0 2px rgba(0,0,0,.12);
+  /* the pages' own names, pointed at the house tokens */
+  --surface:var(--card); --fg:var(--ink); --muted:var(--quiet); --accent:var(--action); --on-accent:var(--on-action);
+  --good:var(--ink); --good-bg:var(--head); --ok-bg:var(--head); --high:var(--danger); --high-bg:var(--card);
+  --display:Arial,"Helvetica Neue",Helvetica,sans-serif; --body:var(--display); --mono:var(--display);
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme: dark){:root:root:root{
+  --bg:#1B1B1B; --card:#2F2F2F; --ink:#F2F2F2; --quiet:#ADADAD; --head:#262626; --select:#3D3D3D; --line:#555555;
+  --action:#7FB6E6; --on-action:#1A1A1A; --danger:#FF8A7A; --ok:#6FD38A; --bal:#7FB3E3;
+}}
+
+/* house overrides: three sizes, two weights, one job per colour */
+body{font:var(--t-body)/1.5 var(--body);background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent}
+.num{font-family:var(--body);font-variant-numeric:tabular-nums}
+.wrap{max-width:760px}
+h1,h2{font-size:var(--t-main)!important;font-weight:700!important;color:var(--ink)!important;text-transform:none!important;letter-spacing:0!important}
+h3{font-size:var(--t-body)!important;font-weight:700!important;color:var(--ink)}
+.eyebrow,.muted,.small,.notes,.split,.cset,.dsell,.era,.delta,.code,.tag,.pill,.summary .k span:first-child,.pp span,.cost{font-size:var(--t-quiet)}
+.big,.landed,.pp b{font-size:var(--t-main)!important;font-weight:700!important;color:var(--ink)}
+a{color:var(--action)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--action)!important;outline-offset:2px}
+/* cards and panels: white, soft shadow, no heavy borders */
+.parcel,.box,.refresh,.hot{background:var(--card)!important;border:0!important;border-radius:8px!important;box-shadow:var(--shadow)}
+.summary{border-block:1px solid var(--line)}
+/* deal status: words carry it, colour only for the one that needs attention */
+.pill{background:none!important;padding:0!important;border-radius:0;font-weight:400}
+.pill.good{color:var(--ink)!important;font-weight:700}
+.pill.ok,.pill.flat{color:var(--quiet)!important}
+.pill.high{color:var(--danger)!important}
+.save,.delta.down,.delta.up{color:var(--ink)!important}
+.overrate{color:var(--danger)!important}
+.offer{font-weight:700;font-size:var(--t-quiet)}
+.deals a{background:var(--card)!important;box-shadow:var(--shadow);border-radius:8px!important}
+.deals .dname{font-weight:700}.deals .dpct{color:var(--ink)!important;font-weight:700}.deals .num{font-weight:400}
+.others li.pick{background:var(--select)!important;box-shadow:inset 4px 0 0 var(--ink)}
+.others li.hdr{color:var(--ink)!important;font-weight:700;font-size:var(--t-quiet)}
+.others .src{color:var(--quiet)}.others .tot{font-weight:700}
+.thumb img,.miss img{box-shadow:none;border:1px solid var(--line)}
+/* buttons: 6px radius, 15px, the picked one is --select with bold ink (never the action fill) */
+.card .view{font-size:var(--t-body)!important;font-weight:400!important;border-radius:6px!important;min-height:44px!important;border-color:var(--action)!important;color:var(--action)!important;background:var(--card)!important}
+.setfilter button,.viewby button{font:400 var(--t-body) var(--body)!important;border-radius:6px!important;min-height:44px;border:1px solid var(--line)!important;background:var(--card)!important;color:var(--ink)!important;touch-action:manipulation;user-select:none}
+.setfilter button[aria-pressed="true"],.viewby button[aria-pressed="true"]{background:var(--select)!important;border-color:var(--ink)!important;color:var(--ink)!important;font-weight:700!important}
+.setfilter button span,.setfilter button[aria-pressed="true"] span{color:var(--quiet)!important;opacity:1!important;font-family:var(--body)}
+.viewby{font-size:var(--t-body)}.viewby>span{color:var(--quiet)}
+.card summary,.more{color:var(--ink)!important;font-size:var(--t-body)!important;font-weight:400!important}
+details[open] .more{font-size:0!important}details[open] .more::before{font-size:var(--t-body)!important}details[open] .more::after{font-size:var(--t-body)}
+details summary{font-size:var(--t-body)!important;color:var(--ink)!important;min-height:44px;display:flex;align-items:center}
+.rank{background:var(--head)!important;border:0!important;color:var(--ink)!important;font-size:var(--t-quiet)!important}
+.box.top .rank{background:var(--select)!important;color:var(--ink)!important;font-weight:700;box-shadow:inset 0 0 0 2px var(--ink)}
+.tag,.tag.pre,.tag.good{background:var(--head)!important;color:var(--ink)!important;border:0!important;border-radius:4px!important}
+.code{color:var(--quiet);border-color:var(--line)}
+.kind{font-weight:400}.cname{font-weight:700}
+.hot h2{color:var(--ink)!important}
+.summary b{font-weight:400}
+.err{background:var(--card)!important;color:var(--danger)!important;box-shadow:inset 4px 0 0 var(--danger)}
+.notes b,.others b,.small b{font-weight:700;color:var(--ink)}
+.era{font-weight:400!important;color:var(--quiet)}
+.setfilter button[aria-pressed="true"] span{font-weight:400}
+svg .line{stroke:var(--bal)}svg .area{fill:var(--bal)}svg .dot{fill:var(--bal)}
+/* a deep link (from Kookaburra) shows what it points at: the picked-row look */
+.card.hk-hit .row,.box.hk-hit{background:var(--select)!important;box-shadow:inset 4px 0 0 var(--ink)!important;border-radius:8px}
+.card:target .row{outline:0}
+@media (hover:hover) and (pointer:fine){.card .view:hover{background:var(--head)!important;color:var(--action)!important}
+  .setfilter button:hover,.viewby button:hover{background:var(--head)!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <div class="wrap">
   <div class="head">
-    <h1>Booster packs</h1>
+    <h1>Booster Packs</h1>
     <span class="eyebrow">Cheapest English booster packs for every Mega Evolution, Scarlet &amp; Violet and Sword &amp; Shield set except Perfect Order, Chaos Rising and Pitch Black, in any product: loose packs, blisters, bundles, ETBs, build &amp; battle, collections or booster boxes. Per pack = (price + that seller's postage to Rivervale WA 6103) ÷ packs inside.</span>
   </div>
   <div class="summary">
@@ -91,7 +237,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
     <button type="button" data-view="era" aria-pressed="false">Era</button>
   </div>
   <div id="view-price" class="list">
-<article class="box top">
+<article class="box top" data-code="sv6.5">
   <header>
     <div class="rank num">1</div>
     <div class="t"><span class="era">Scarlet &amp; Violet</span><h3>Shrouded Fable <span class="code">SV6.5</span></h3>
@@ -104,7 +250,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/860155288297" target="_blank" rel="noopener">eBay maccas_collectibles</a> <span class="muted">Booster bundle, 30 packs</span></span><span class="num"><b>$13.01/pack</b> · $367.67 + $22.76 fee + $0.00 = $390.43</span></li><li><span><a href="https://www.ebay.com.au/itm/407261118045" target="_blank" rel="noopener">eBay the.media.vault</a> <span class="muted">Booster bundle, 12 packs</span></span><span class="num"><b>$13.31/pack</b> · $150.00 + $9.70 fee + $0.00 = $159.70</span></li><li><span><a href="https://www.ebay.com.au/itm/147662157135" target="_blank" rel="noopener">eBay ga_524740</a> <span class="muted">Booster bundle, 6 packs</span></span><span class="num"><b>$13.70/pack</b> · $76.88 + $5.31 fee + $0.00 = $82.19</span></li><li><span><a href="https://www.ebay.com.au/itm/960021538498" target="_blank" rel="noopener">eBay elite_hobby_vault</a> <span class="muted">Booster bundle, 12 packs</span></span><span class="num"><b>$13.84/pack</b> · $144.99 + $9.40 fee + $11.70 = $166.09</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="sv08">
   <header>
     <div class="rank num">2</div>
     <div class="t"><span class="era">Scarlet &amp; Violet</span><h3>Surging Sparks <span class="code">SV08</span></h3>
@@ -117,7 +263,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/840240327287" target="_blank" rel="noopener">eBay jboogies</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$12.49/pack</b> · $423.64 + $26.12 fee + $0.00 = $449.76</span></li><li><span><a href="https://www.ebay.com.au/itm/366739873786" target="_blank" rel="noopener">eBay jensene_1</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$12.52/pack</b> · $424.70 + $26.18 fee + $0.00 = $450.88</span></li><li><span><a href="https://www.ebay.com.au/itm/358491183772" target="_blank" rel="noopener">eBay cardvault.tcg</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$12.65/pack</b> · $412.99 + $25.48 fee + $16.99 = $455.46</span></li><li><span><a href="https://www.ebay.com.au/itm/257887537893" target="_blank" rel="noopener">eBay pokemoncardsaustralia</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$12.68/pack</b> · $430.00 + $26.50 fee + $0.00 = $456.50</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="sv01">
   <header>
     <div class="rank num">3</div>
     <div class="t"><span class="era">Scarlet &amp; Violet</span><h3>Scarlet &amp; Violet (base) <span class="code">SV01</span></h3>
@@ -130,7 +276,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/960219510007" target="_blank" rel="noopener">eBay buyand42</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$13.09/pack</b> · $443.86 + $27.33 fee + $0.00 = $471.19</span></li><li><span><a href="https://www.ebay.com.au/itm/407177922279" target="_blank" rel="noopener">eBay cosmiccollectr</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$13.40/pack</b> · $440.00 + $27.10 fee + $15.19 = $482.29</span></li><li><span><a href="https://www.ebay.com.au/itm/820482202977" target="_blank" rel="noopener">eBay roar.collectibles</a> <span class="muted">Booster packs, 4 packs</span></span><span class="num"><b>$13.41/pack</b> · $49.95 + $3.70 fee + $0.00 = $53.65</span></li><li><span><a href="https://www.ebay.com.au/itm/278430710841" target="_blank" rel="noopener">eBay bdogg_87</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$13.62/pack</b> · $445.00 + $27.40 fee + $17.82 = $490.22</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="sv07">
   <header>
     <div class="rank num">4</div>
     <div class="t"><span class="era">Scarlet &amp; Violet</span><h3>Stellar Crown <span class="code">SV07</span></h3>
@@ -143,7 +289,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/800986942763" target="_blank" rel="noopener">eBay tinotra-14</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$13.15/pack</b> · $445.90 + $27.45 fee + $0.00 = $473.35</span></li><li><span><a href="https://www.ebay.com.au/itm/920257380889" target="_blank" rel="noopener">eBay 00pullz</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$13.96/pack</b> · $465.00 + $28.60 fee + $9.00 = $502.60</span></li><li><span><a href="https://www.ebay.com.au/itm/327498980774" target="_blank" rel="noopener">eBay chands94</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$14.03/pack</b> · $459.00 + $28.24 fee + $17.82 = $505.06</span></li><li><span><a href="https://www.ebay.com.au/itm/257894931428" target="_blank" rel="noopener">eBay jimspokeshop</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$14.14/pack</b> · $11.10 + $1.19 fee + $1.85 = $14.14</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="sv04">
   <header>
     <div class="rank num">5</div>
     <div class="t"><span class="era">Scarlet &amp; Violet</span><h3>Paradox Rift <span class="code">SV04</span></h3>
@@ -156,7 +302,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/307354437835" target="_blank" rel="noopener">eBay harvschase</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$13.15/pack</b> · $445.90 + $27.45 fee + $0.00 = $473.35</span></li><li><span><a href="https://www.ebay.com.au/itm/128272065641" target="_blank" rel="noopener">eBay 11.brenton</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$13.15/pack</b> · $445.90 + $27.45 fee + $0.00 = $473.35</span></li><li><span><a href="https://www.ebay.com.au/itm/138024331137" target="_blank" rel="noopener">eBay pendragon_collectibles</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$13.27/pack</b> · $450.00 + $27.70 fee + $0.00 = $477.70</span></li><li><span><a href="https://www.ebay.com.au/itm/860246028390" target="_blank" rel="noopener">eBay aussie_cards74</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$13.35/pack</b> · $439.95 + $27.10 fee + $13.44 = $480.49</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="sv05">
   <header>
     <div class="rank num">6</div>
     <div class="t"><span class="era">Scarlet &amp; Violet</span><h3>Temporal Forces <span class="code">SV05</span></h3>
@@ -169,7 +315,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/800331035791" target="_blank" rel="noopener">eBay scuba_-_steve</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$13.42/pack</b> · $439.95 + $27.10 fee + $16.00 = $483.05</span></li><li><span><a href="https://www.ebay.com.au/itm/366848651689" target="_blank" rel="noopener">eBay orange-tcg</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$13.47/pack</b> · $440.00 + $27.10 fee + $17.82 = $484.92</span></li><li><span><a href="https://www.ebay.com.au/itm/366596536162" target="_blank" rel="noopener">eBay xclusivgamingtcg</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$13.55/pack</b> · $450.00 + $27.70 fee + $9.95 = $487.65</span></li><li><span><a href="https://www.ebay.com.au/itm/147723315134" target="_blank" rel="noopener">eBay aus.card.king</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$13.56/pack</b> · $459.99 + $28.30 fee + $0.00 = $488.29</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="me2.5">
   <header>
     <div class="rank num">7</div>
     <div class="t"><span class="era">Mega Evolution</span><h3>Ascended Heroes <span class="code">ME2.5</span></h3>
@@ -182,7 +328,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/237291195268" target="_blank" rel="noopener">eBay vault151au</a> <span class="muted">Booster packs, 14 packs</span></span><span class="num"><b>$14.95/pack</b> · $196.80 + $12.51 fee + $0.00 = $209.31</span></li><li><span><a href="https://www.ebay.com.au/itm/237278655125" target="_blank" rel="noopener">eBay vault151au</a> <span class="muted">Booster packs, 5 packs</span></span><span class="num"><b>$16.69/pack</b> · $78.08 + $5.38 fee + $0.00 = $83.46</span></li><li><span><a href="https://www.ebay.com.au/itm/237278658373" target="_blank" rel="noopener">eBay vault151au</a> <span class="muted">Booster packs, 3 packs</span></span><span class="num"><b>$16.96/pack</b> · $47.34 + $3.54 fee + $0.00 = $50.88</span></li><li><span><a href="https://www.ebay.com.au/itm/257909900760" target="_blank" rel="noopener">eBay isellstuffhey</a> <span class="muted">3-pack blister, 15 packs</span></span><span class="num"><b>$17.01/pack</b> · $240.00 + $15.10 fee + $0.00 = $255.10</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="swsh04">
   <header>
     <div class="rank num">8</div>
     <div class="t"><span class="era">Sword &amp; Shield</span><h3>Vivid Voltage <span class="code">SWSH04</span></h3>
@@ -195,7 +341,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/116691089752" target="_blank" rel="noopener">eBay avanco</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$14.74/pack</b> · $499.99 + $30.70 fee + $0.00 = $530.69</span></li><li><span><a href="https://www.ebay.com.au/itm/137999391399" target="_blank" rel="noopener">eBay aus.card.king</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$14.74/pack</b> · $500.00 + $30.70 fee + $0.00 = $530.70</span></li><li><span><a href="https://www.ebay.com.au/itm/336964177531" target="_blank" rel="noopener">eBay smirk10111</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$15.36/pack</b> · $504.20 + $30.87 fee + $17.82 = $552.89</span></li><li><span><a href="https://www.ebay.com.au/itm/336698592067" target="_blank" rel="noopener">eBay calgrails</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$15.40/pack</b> · $510.00 + $31.10 fee + $13.44 = $554.54</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="swsh10">
   <header>
     <div class="rank num">9</div>
     <div class="t"><span class="era">Sword &amp; Shield</span><h3>Astral Radiance <span class="code">SWSH10</span></h3>
@@ -208,7 +354,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/287465783523" target="_blank" rel="noopener">eBay jnonz96</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$14.58/pack</b> · $477.70 + $29.36 fee + $17.82 = $524.88</span></li><li><span><a href="https://www.ebay.com.au/itm/358740351823" target="_blank" rel="noopener">eBay dytay-85</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$14.59/pack</b> · $495.00 + $30.40 fee + $0.00 = $525.40</span></li><li><span><a href="https://www.ebay.com.au/itm/287807732030" target="_blank" rel="noopener">eBay wazascardscollectables</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$14.71/pack</b> · $498.90 + $30.63 fee + $0.00 = $529.53</span></li><li><span><a href="https://www.ebay.com.au/itm/307290344206" target="_blank" rel="noopener">eBay milescardsupply</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$14.75/pack</b> · $480.00 + $29.50 fee + $21.52 = $531.02</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="sv06">
   <header>
     <div class="rank num">10</div>
     <div class="t"><span class="era">Scarlet &amp; Violet</span><h3>Twilight Masquerade <span class="code">SV06</span></h3>
@@ -221,7 +367,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/940159892634" target="_blank" rel="noopener">eBay pullstorm.tcg</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$14.40/pack</b> · $488.30 + $30.00 fee + $0.00 = $518.30</span></li><li><span><a href="https://www.ebay.com.au/itm/327534598864" target="_blank" rel="noopener">eBay mobar-6</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$14.74/pack</b> · $500.00 + $30.70 fee + $0.00 = $530.70</span></li><li><span><a href="https://www.ebay.com.au/itm/920293327872" target="_blank" rel="noopener">eBay sealedstacker</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$14.77/pack</b> · $488.30 + $30.00 fee + $13.44 = $531.74</span></li><li><span><a href="https://www.ebay.com.au/itm/287784568535" target="_blank" rel="noopener">eBay micky_boy355</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$15.02/pack</b> · $509.50 + $31.08 fee + $0.00 = $540.58</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="cel25">
   <header>
     <div class="rank num">11</div>
     <div class="t"><span class="era">Sword &amp; Shield</span><h3>Celebrations <span class="code">CEL25</span></h3>
@@ -234,10 +380,10 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/800843337167" target="_blank" rel="noopener">eBay tra-8260</a> <span class="muted">Booster bundle, 6 packs</span></span><span class="num"><b>$23.96/pack</b> · $134.99 + $8.80 fee + $0.00 = $143.79</span></li><li><span><a href="https://www.ebay.com.au/itm/237219184396" target="_blank" rel="noopener">eBay lumcs_1</a> <span class="muted">Collection, 4 packs</span></span><span class="num"><b>$29.32/pack</b> · $110.00 + $7.30 fee + $0.00 = $117.30</span></li><li><span><a href="https://www.ebay.com.au/itm/860010528291" target="_blank" rel="noopener">eBay batene62</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$48.39/pack</b> · $44.99 + $3.40 fee + $0.00 = $48.39</span></li><li><span><a href="https://www.ebay.com.au/itm/257844978131" target="_blank" rel="noopener">eBay glytchtcg</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$48.40/pack</b> · $45.00 + $3.40 fee + $0.00 = $48.40</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="new">
   <header>
     <div class="rank num">12</div>
-    <div class="t"><span class="era">Mega Evolution</span><h3>Flowing Fists <span class="code">new</span></h3>
+    <div class="t"><span class="era">Other</span><h3>Flowing Fists <span class="code">new</span></h3>
       <span class="kind">Booster bundle · 6 packs</span>
       <a href="https://www.ebay.com.au/itm/287579630775" target="_blank" rel="noopener">eBay pocketvaultau</a><span class="muted"> · 94 feedback, 100%</span>
       <div class="tags"></div></div>
@@ -247,7 +393,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/407460603369" target="_blank" rel="noopener">eBay thesealedshelfau</a> <span class="muted">Elite Trainer Box, 9 packs</span></span><span class="num"><b>$16.95/pack</b> · $96.10 + $6.47 fee + $50.00 = $152.57</span></li><li><span><a href="https://www.ebay.com.au/itm/407460663569" target="_blank" rel="noopener">eBay thesealedshelfau</a> <span class="muted">Elite Trainer Box, 9 packs</span></span><span class="num"><b>$16.95/pack</b> · $96.10 + $6.47 fee + $50.00 = $152.57</span></li><li><span><a href="https://www.ebay.com.au/itm/407460663813" target="_blank" rel="noopener">eBay thesealedshelfau</a> <span class="muted">Elite Trainer Box, 9 packs</span></span><span class="num"><b>$16.95/pack</b> · $96.10 + $6.47 fee + $50.00 = $152.57</span></li><li><span><a href="https://www.ebay.com.au/itm/407460664613" target="_blank" rel="noopener">eBay thesealedshelfau</a> <span class="muted">Elite Trainer Box, 9 packs</span></span><span class="num"><b>$16.95/pack</b> · $96.10 + $6.47 fee + $50.00 = $152.57</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="me02">
   <header>
     <div class="rank num">13</div>
     <div class="t"><span class="era">Mega Evolution</span><h3>Phantasmal Flames <span class="code">ME02</span></h3>
@@ -260,7 +406,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/237248890396" target="_blank" rel="noopener">eBay collectibleshunting</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$15.87/pack</b> · $539.00 + $32.26 fee + $0.00 = $571.26</span></li><li><span><a href="https://www.ebay.com.au/itm/267755647469" target="_blank" rel="noopener">eBay bad_harold</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$15.91/pack</b> · $529.00 + $31.86 fee + $12.00 = $572.86</span></li><li><span><a href="https://www.ebay.com.au/itm/336952338757" target="_blank" rel="noopener">eBay ellisfrompunchy</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$15.96/pack</b> · $542.17 + $32.39 fee + $0.00 = $574.56</span></li><li><span><a href="https://www.ebay.com.au/itm/880250727989" target="_blank" rel="noopener">eBay greens_signature_trading</a> <span class="muted">Booster packs, 5 packs</span></span><span class="num"><b>$16.04/pack</b> · $75.00 + $5.20 fee + $0.00 = $80.20</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="me01">
   <header>
     <div class="rank num">14</div>
     <div class="t"><span class="era">Mega Evolution</span><h3>Mega Evolution (base) <span class="code">ME01</span></h3>
@@ -273,7 +419,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/287799778556" target="_blank" rel="noopener">eBay findsaustralia</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$21.89/pack</b> · $19.99 + $1.90 fee + $0.00 = $21.89</span></li><li><span><a href="https://www.ebay.com.au/itm/920092906295" target="_blank" rel="noopener">eBay kels.1</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$23.60/pack</b> · $20.00 + $1.90 fee + $1.70 = $23.60</span></li><li><span><a href="https://www.ebay.com.au/itm/327430078582" target="_blank" rel="noopener">eBay card_antics</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$24.01/pack</b> · $21.99 + $2.02 fee + $0.00 = $24.01</span></li><li><span><a href="https://grailborne.com.au/products/pokemon-tcg-mega-evolution-booster-bundle" target="_blank" rel="noopener">Grailborne</a> <span class="muted">Booster bundle, 6 packs</span></span><span class="num"><b>$24.49/pack</b> · $129.00 + $17.95 = $146.95</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="swsh03">
   <header>
     <div class="rank num">15</div>
     <div class="t"><span class="era">Sword &amp; Shield</span><h3>Darkness Ablaze <span class="code">SWSH03</span></h3>
@@ -286,7 +432,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/336964166992" target="_blank" rel="noopener">eBay smirk10111</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$17.13/pack</b> · $582.69 + $34.01 fee + $0.00 = $616.70</span></li><li><span><a href="https://www.ebay.com.au/itm/389590954255" target="_blank" rel="noopener">eBay zardshark90</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$17.50/pack</b> · $582.70 + $34.01 fee + $13.44 = $630.15</span></li><li><span><a href="https://www.ebay.com.au/itm/940049940073" target="_blank" rel="noopener">eBay collectors_essentials</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$17.58/pack</b> · $16.00 + $1.58 fee + $0.00 = $17.58</span></li><li><span><a href="https://www.ebay.com.au/itm/298095839646" target="_blank" rel="noopener">eBay mehungry</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$17.63/pack</b> · $599.95 + $34.70 fee + $0.00 = $634.65</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="sv03">
   <header>
     <div class="rank num">16</div>
     <div class="t"><span class="era">Scarlet &amp; Violet</span><h3>Obsidian Flames <span class="code">SV03</span></h3>
@@ -299,7 +445,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/138038631181" target="_blank" rel="noopener">eBay hunter_9574</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$16.33/pack</b> · $555.00 + $32.90 fee + $0.00 = $587.90</span></li><li><span><a href="https://cardboardvault.au/products/1x-obsidian-flames-booster-box" target="_blank" rel="noopener">Cardboard Vault</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$16.67/pack</b> · $600.00 + $0.00 = $600.00</span></li><li><span><a href="https://www.ebay.com.au/itm/940121581096" target="_blank" rel="noopener">eBay pullstorm.tcg</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$16.83/pack</b> · $572.30 + $33.59 fee + $0.00 = $605.89</span></li><li><span><a href="https://www.ebay.com.au/itm/366475581852" target="_blank" rel="noopener">eBay garyoakcollections</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$17.09/pack</b> · $581.18 + $33.95 fee + $0.00 = $615.13</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="sv10">
   <header>
     <div class="rank num">17</div>
     <div class="t"><span class="era">Scarlet &amp; Violet</span><h3>Destined Rivals <span class="code">SV10</span></h3>
@@ -312,7 +458,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/307362185052" target="_blank" rel="noopener">eBay i24_collections</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$17.49/pack</b> · $579.95 + $33.90 fee + $15.95 = $629.80</span></li><li><span><a href="https://www.ebay.com.au/itm/407348202695" target="_blank" rel="noopener">eBay stevo120</a> <span class="muted">Booster bundle, 6 packs</span></span><span class="num"><b>$18.40/pack</b> · $90.80 + $6.15 fee + $13.44 = $110.39</span></li><li><span><a href="https://www.ebay.com.au/itm/307228869593" target="_blank" rel="noopener">eBay ansta-1880</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$18.48/pack</b> · $629.50 + $35.88 fee + $0.00 = $665.38</span></li><li><span><a href="https://www.ebay.com.au/itm/900131481595" target="_blank" rel="noopener">eBay dm_au_5bydsk</a> <span class="muted">Build &amp; Battle box, 8 packs</span></span><span class="num"><b>$18.64/pack</b> · $140.00 + $9.10 fee + $0.00 = $149.10</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="swsh02">
   <header>
     <div class="rank num">18</div>
     <div class="t"><span class="era">Sword &amp; Shield</span><h3>Rebel Clash <span class="code">SWSH02</span></h3>
@@ -325,7 +471,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/278432161031" target="_blank" rel="noopener">eBay jon_jett</a> <span class="muted">Booster packs, 4 packs</span></span><span class="num"><b>$17.93/pack</b> · $67.00 + $4.72 fee + $0.00 = $71.72</span></li><li><span><a href="https://www.ebay.com.au/itm/236808126713" target="_blank" rel="noopener">eBay penna_5256</a> <span class="muted">Booster packs, 14 packs</span></span><span class="num"><b>$20.05/pack</b> · $250.00 + $15.70 fee + $15.00 = $280.70</span></li><li><span><a href="https://www.ebay.com.au/itm/178330436429" target="_blank" rel="noopener">eBay lowpopau</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$20.39/pack</b> · $688.00 + $38.22 fee + $8.00 = $734.22</span></li><li><span><a href="https://www.ebay.com.au/itm/147530318961" target="_blank" rel="noopener">eBay rocketcollectables</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$20.76/pack</b> · $708.21 + $39.03 fee + $0.00 = $747.24</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="30c">
   <header>
     <div class="rank num">19</div>
     <div class="t"><span class="era">Mega Evolution</span><h3>30th Celebration <span class="code">30C</span></h3>
@@ -338,7 +484,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/900197836081" target="_blank" rel="noopener">eBay meimei211</a> <span class="muted">Collection, 4 packs</span></span><span class="num"><b>$18.62/pack</b> · $69.60 + $4.88 fee + $0.00 = $74.48</span></li><li><span><a href="https://www.ebay.com.au/itm/880248005956" target="_blank" rel="noopener">eBay greens_signature_trading</a> <span class="muted">Collection, 4 packs</span></span><span class="num"><b>$18.62/pack</b> · $69.60 + $4.88 fee + $0.00 = $74.48</span></li><li><span><a href="https://www.ebay.com.au/itm/336972190611" target="_blank" rel="noopener">eBay superleaf</a> <span class="muted">Collection, 4 packs</span></span><span class="num"><b>$18.73/pack</b> · $70.00 + $4.90 fee + $0.00 = $74.90</span></li><li><span><a href="https://www.ebay.com.au/itm/940193543691" target="_blank" rel="noopener">eBay huyjoo</a> <span class="muted">Booster bundle, 6 packs</span></span><span class="num"><b>$19.90/pack</b> · $112.00 + $7.42 fee + $0.00 = $119.42</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="sv10.5">
   <header>
     <div class="rank num">20</div>
     <div class="t"><span class="era">Scarlet &amp; Violet</span><h3>Black Bolt <span class="code">SV10.5</span></h3>
@@ -351,7 +497,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/840261941473" target="_blank" rel="noopener">eBay rojodo</a> <span class="muted">Booster packs, 6 packs</span></span><span class="num"><b>$18.66/pack</b> · $104.99 + $7.00 fee + $0.00 = $111.99</span></li><li><span><a href="https://www.ebay.com.au/itm/880247897628" target="_blank" rel="noopener">eBay ufhxifut</a> <span class="muted">Booster packs, 6 packs</span></span><span class="num"><b>$18.67/pack</b> · $105.00 + $7.00 fee + $0.00 = $112.00</span></li><li><span><a href="https://www.ebay.com.au/itm/940170769499" target="_blank" rel="noopener">eBay sydney_collector</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$19.20/pack</b> · $17.50 + $1.70 fee + $0.00 = $19.20</span></li><li><span><a href="https://www.ebay.com.au/itm/336943092900" target="_blank" rel="noopener">eBay dreamzt.c.g</a> <span class="muted">Booster packs, 6 packs</span></span><span class="num"><b>$20.94/pack</b> · $108.82 + $7.23 fee + $9.60 = $125.65</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="swsh05">
   <header>
     <div class="rank num">21</div>
     <div class="t"><span class="era">Sword &amp; Shield</span><h3>Battle Styles <span class="code">SWSH05</span></h3>
@@ -364,7 +510,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/236316876207" target="_blank" rel="noopener">eBay penna_5256</a> <span class="muted">Booster packs, 8 packs</span></span><span class="num"><b>$18.52/pack</b> · $125.00 + $8.20 fee + $15.00 = $148.20</span></li><li><span><a href="https://www.ebay.com.au/itm/205780005458" target="_blank" rel="noopener">eBay tra.coll</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$18.63/pack</b> · $634.70 + $36.09 fee + $0.00 = $670.79</span></li><li><span><a href="https://www.ebay.com.au/itm/136490934627" target="_blank" rel="noopener">eBay tofu_collectss</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$19.62/pack</b> · $650.00 + $36.70 fee + $19.75 = $706.45</span></li><li><span><a href="https://www.ebay.com.au/itm/236316875160" target="_blank" rel="noopener">eBay penna_5256</a> <span class="muted">Booster packs, 4 packs</span></span><span class="num"><b>$19.82/pack</b> · $60.00 + $4.30 fee + $15.00 = $79.30</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="sv02">
   <header>
     <div class="rank num">22</div>
     <div class="t"><span class="era">Scarlet &amp; Violet</span><h3>Paldea Evolved <span class="code">SV02</span></h3>
@@ -377,7 +523,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/358610008014" target="_blank" rel="noopener">eBay nickm_3008</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$20.52/pack</b> · $699.99 + $38.70 fee + $0.00 = $738.69</span></li><li><span><a href="https://www.ebay.com.au/itm/168880573830" target="_blank" rel="noopener">eBay traderscache</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$20.82/pack</b> · $699.95 + $38.70 fee + $10.95 = $749.60</span></li><li><span><a href="https://www.ebay.com.au/itm/287784565587" target="_blank" rel="noopener">eBay micky_boy355</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$20.93/pack</b> · $697.10 + $38.58 fee + $17.82 = $753.50</span></li><li><span><a href="https://www.ebay.com.au/itm/358769258413" target="_blank" rel="noopener">eBay pokedo0</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$20.93/pack</b> · $697.10 + $38.58 fee + $17.82 = $753.50</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="swsh06">
   <header>
     <div class="rank num">23</div>
     <div class="t"><span class="era">Sword &amp; Shield</span><h3>Chilling Reign <span class="code">SWSH06</span></h3>
@@ -390,7 +536,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/277996529171" target="_blank" rel="noopener">eBay andchu123</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$22.38/pack</b> · $750.00 + $40.70 fee + $15.00 = $805.70</span></li><li><span><a href="https://www.ebay.com.au/itm/167961401645" target="_blank" rel="noopener">eBay two.mercantile</a> <span class="muted">Booster packs, 5 packs</span></span><span class="num"><b>$22.76/pack</b> · $106.70 + $7.10 fee + $0.00 = $113.80</span></li><li><span><a href="https://www.ebay.com.au/itm/389065687395" target="_blank" rel="noopener">eBay travlrcharm</a> <span class="muted">Booster packs, 7 packs</span></span><span class="num"><b>$22.81/pack</b> · $150.00 + $9.70 fee + $0.00 = $159.70</span></li><li><span><a href="https://www.ebay.com.au/itm/287504843121" target="_blank" rel="noopener">eBay dw.collectables</a> <span class="muted">Booster packs, 5 packs</span></span><span class="num"><b>$22.97/pack</b> · $95.00 + $6.40 fee + $13.44 = $114.84</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="swsh4.5">
   <header>
     <div class="rank num">24</div>
     <div class="t"><span class="era">Sword &amp; Shield</span><h3>Shining Fates <span class="code">SWSH4.5</span></h3>
@@ -403,7 +549,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/227600767184" target="_blank" rel="noopener">eBay us424249</a> <span class="muted">Elite Trainer Box, 10 packs</span></span><span class="num"><b>$22.40/pack</b> · $210.70 + $13.34 fee + $0.00 = $224.04</span></li><li><span><a href="https://www.ebay.com.au/itm/820395342956" target="_blank" rel="noopener">eBay ashs_stashs</a> <span class="muted">Booster packs, 4 packs</span></span><span class="num"><b>$22.70/pack</b> · $85.00 + $5.80 fee + $0.00 = $90.80</span></li><li><span><a href="https://www.ebay.com.au/itm/307363386414" target="_blank" rel="noopener">eBay lacgerv0</a> <span class="muted">Elite Trainer Box, 10 packs</span></span><span class="num"><b>$23.18/pack</b> · $218.00 + $13.78 fee + $0.00 = $231.78</span></li><li><span><a href="https://www.ebay.com.au/itm/257846666165" target="_blank" rel="noopener">eBay scorp2787</a> <span class="muted">Elite Trainer Box, 10 packs</span></span><span class="num"><b>$23.39/pack</b> · $220.00 + $13.90 fee + $0.00 = $233.90</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="swsh10.5">
   <header>
     <div class="rank num">25</div>
     <div class="t"><span class="era">Sword &amp; Shield</span><h3>Pokemon GO <span class="code">SWSH10.5</span></h3>
@@ -416,7 +562,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/236806865188" target="_blank" rel="noopener">eBay lewdenscollectables</a> <span class="muted">Booster bundle, 6 packs</span></span><span class="num"><b>$23.97/pack</b> · $135.00 + $8.80 fee + $0.00 = $143.80</span></li><li><span><a href="https://www.ebay.com.au/itm/920300154981" target="_blank" rel="noopener">eBay tlennyy</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$24.02/pack</b> · $22.00 + $2.02 fee + $0.00 = $24.02</span></li><li><span><a href="https://www.ebay.com.au/itm/880219552301" target="_blank" rel="noopener">eBay millenniumtrading01</a> <span class="muted">Elite Trainer Box, 30 packs</span></span><span class="num"><b>$25.24/pack</b> · $697.10 + $38.58 fee + $21.52 = $757.20</span></li><li><span><a href="https://www.ebay.com.au/itm/298730978067" target="_blank" rel="noopener">eBay mehungry</a> <span class="muted">Booster packs, 20 packs</span></span><span class="num"><b>$26.53/pack</b> · $499.95 + $30.70 fee + $0.00 = $530.65</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="swsh01">
   <header>
     <div class="rank num">26</div>
     <div class="t"><span class="era">Sword &amp; Shield</span><h3>Sword &amp; Shield (base) <span class="code">SWSH01</span></h3>
@@ -429,7 +575,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/235723897604" target="_blank" rel="noopener">eBay lewdenscollectables</a> <span class="muted">Booster packs, 4 packs</span></span><span class="num"><b>$24.02/pack</b> · $90.00 + $6.10 fee + $0.00 = $96.10</span></li><li><span><a href="https://www.ebay.com.au/itm/125233392264" target="_blank" rel="noopener">eBay teawhi89</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$27.20/pack</b> · $25.00 + $2.20 fee + $0.00 = $27.20</span></li><li><span><a href="https://www.ebay.com.au/itm/278324470790" target="_blank" rel="noopener">eBay pcbuilder-2008</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$29.65/pack</b> · $999.00 + $50.66 fee + $17.82 = $1,067.48</span></li><li><span><a href="https://www.ebay.com.au/itm/389493587504" target="_blank" rel="noopener">eBay collectdau</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$29.69/pack</b> · $1,000.00 + $50.70 fee + $18.20 = $1,068.90</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="swsh3.5">
   <header>
     <div class="rank num">27</div>
     <div class="t"><span class="era">Sword &amp; Shield</span><h3>Champion&#x27;s Path <span class="code">SWSH3.5</span></h3>
@@ -442,7 +588,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/198705532045" target="_blank" rel="noopener">eBay mist-cards</a> <span class="muted">Booster packs, 4 packs</span></span><span class="num"><b>$26.67/pack</b> · $99.99 + $6.70 fee + $0.00 = $106.69</span></li><li><span><a href="https://www.ebay.com.au/itm/306875464208" target="_blank" rel="noopener">eBay lacgerv0</a> <span class="muted">Booster packs, 4 packs</span></span><span class="num"><b>$29.00/pack</b> · $96.09 + $6.47 fee + $13.44 = $116.00</span></li><li><span><a href="https://www.ebay.com.au/itm/287428008820" target="_blank" rel="noopener">eBay cicoo-6654</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$29.08/pack</b> · $19.00 + $1.82 fee + $8.26 = $29.08</span></li><li><span><a href="https://www.ebay.com.au/itm/267843959528" target="_blank" rel="noopener">eBay necronboyz</a> <span class="muted">Elite Trainer Box, 10 packs</span></span><span class="num"><b>$29.36/pack</b> · $276.30 + $17.28 fee + $0.00 = $293.58</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="sv8.5">
   <header>
     <div class="rank num">28</div>
     <div class="t"><span class="era">Scarlet &amp; Violet</span><h3>Prismatic Evolutions <span class="code">SV8.5</span></h3>
@@ -455,7 +601,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/168937975217" target="_blank" rel="noopener">eBay milney-7</a> <span class="muted">Booster bundle, 6 packs</span></span><span class="num"><b>$25.52/pack</b> · $143.80 + $9.33 fee + $0.00 = $153.13</span></li><li><span><a href="https://www.ebay.com.au/itm/377656698005" target="_blank" rel="noopener">eBay valuemart_au</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$25.81/pack</b> · $23.69 + $2.12 fee + $0.00 = $25.81</span></li><li><span><a href="https://www.ebay.com.au/itm/366905344130" target="_blank" rel="noopener">eBay accy987</a> <span class="muted">Booster bundle, 6 packs</span></span><span class="num"><b>$26.27/pack</b> · $148.04 + $9.58 fee + $0.00 = $157.62</span></li><li><span><a href="https://www.ebay.com.au/itm/117572068282" target="_blank" rel="noopener">eBay kb31715</a> <span class="muted">Elite Trainer Box, 9 packs</span></span><span class="num"><b>$26.57/pack</b> · $224.97 + $14.20 fee + $0.00 = $239.17</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="swsh12">
   <header>
     <div class="rank num">29</div>
     <div class="t"><span class="era">Sword &amp; Shield</span><h3>Silver Tempest <span class="code">SWSH12</span></h3>
@@ -468,7 +614,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/278328631039" target="_blank" rel="noopener">eBay clawdily</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$26.52/pack</b> · $22.00 + $2.02 fee + $2.50 = $26.52</span></li><li><span><a href="https://www.ebay.com.au/itm/840173087326" target="_blank" rel="noopener">eBay proud_investments</a> <span class="muted">Booster packs, 4 packs</span></span><span class="num"><b>$29.06/pack</b> · $109.00 + $7.24 fee + $0.00 = $116.24</span></li><li><span><a href="https://www.gameology.com.au/products/silver-tempest-single-booster-pokemon-tcg" target="_blank" rel="noopener">Gameology</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$30.95/pack</b> · $22.95 + $8.00 = $30.95</span></li><li><span><a href="https://www.ebay.com.au/itm/198834634542" target="_blank" rel="noopener">eBay study_of_games</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$33.21/pack</b> · $25.95 + $2.26 fee + $5.00 = $33.21</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="sv10.5">
   <header>
     <div class="rank num">30</div>
     <div class="t"><span class="era">Scarlet &amp; Violet</span><h3>White Flare <span class="code">SV10.5</span></h3>
@@ -481,7 +627,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://grailborne.com.au/products/pokemon-tcg-scarlet-violet-white-flare-booster-bundle" target="_blank" rel="noopener">Grailborne</a> <span class="muted">Booster bundle, 6 packs</span></span><span class="num"><b>$26.16/pack</b> · $139.00 + $17.95 = $156.95</span></li><li><span><a href="https://www.ebay.com.au/itm/820498719403" target="_blank" rel="noopener">eBay shinygarycards</a> <span class="muted">Booster bundle, 6 packs</span></span><span class="num"><b>$28.38/pack</b> · $160.00 + $10.30 fee + $0.00 = $170.30</span></li><li><span><a href="https://www.ebay.com.au/itm/206437560135" target="_blank" rel="noopener">eBay apexcollectionsnco</a> <span class="muted">Booster bundle, 6 packs</span></span><span class="num"><b>$33.68/pack</b> · $189.99 + $12.10 fee + $0.00 = $202.09</span></li><li><span><a href="https://grailborne.com.au/products/pokemon-tcg-scarlet-violet-white-flare-elite-trainer-box" target="_blank" rel="noopener">Grailborne</a> <span class="muted">Elite Trainer Box, 9 packs</span></span><span class="num"><b>$36.33/pack</b> · $309.00 + $17.95 = $326.95</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="swsh09">
   <header>
     <div class="rank num">31</div>
     <div class="t"><span class="era">Sword &amp; Shield</span><h3>Brilliant Stars <span class="code">SWSH09</span></h3>
@@ -494,7 +640,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/801080882663" target="_blank" rel="noopener">eBay lachtech</a> <span class="muted">Booster packs, 4 packs</span></span><span class="num"><b>$26.30/pack</b> · $90.79 + $6.15 fee + $8.26 = $105.20</span></li><li><span><a href="https://www.ebay.com.au/itm/366876309252" target="_blank" rel="noopener">eBay mediaking00</a> <span class="muted">Booster packs, 4 packs</span></span><span class="num"><b>$26.54/pack</b> · $99.49 + $6.67 fee + $0.00 = $106.16</span></li><li><span><a href="https://www.ebay.com.au/itm/236806859927" target="_blank" rel="noopener">eBay lewdenscollectables</a> <span class="muted">Booster packs, 4 packs</span></span><span class="num"><b>$26.66/pack</b> · $99.95 + $6.70 fee + $0.00 = $106.65</span></li><li><span><a href="https://www.ebay.com.au/itm/128083973386" target="_blank" rel="noopener">eBay snorlax_jnr</a> <span class="muted">Booster packs, 4 packs</span></span><span class="num"><b>$26.68/pack</b> · $100.00 + $6.70 fee + $0.00 = $106.70</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="swsh08">
   <header>
     <div class="rank num">32</div>
     <div class="t"><span class="era">Sword &amp; Shield</span><h3>Fusion Strike <span class="code">SWSH08</span></h3>
@@ -507,7 +653,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/900200534626" target="_blank" rel="noopener">eBay xangelus99</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$32.49/pack</b> · $29.99 + $2.50 fee + $0.00 = $32.49</span></li><li><span><a href="https://www.ebay.com.au/itm/168462853404" target="_blank" rel="noopener">eBay mike2723410</a> <span class="muted">Booster packs, 4 packs</span></span><span class="num"><b>$39.90/pack</b> · $149.90 + $9.69 fee + $0.00 = $159.59</span></li><li><span><a href="https://www.ebay.com.au/itm/237224167478" target="_blank" rel="noopener">eBay collectibleshunting</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$43.60/pack</b> · $1,499.00 + $70.66 fee + $0.00 = $1,569.66</span></li><li><span><a href="https://www.ebay.com.au/itm/236806870930" target="_blank" rel="noopener">eBay lewdenscollectables</a> <span class="muted">Booster packs, 4 packs</span></span><span class="num"><b>$43.90/pack</b> · $165.00 + $10.60 fee + $0.00 = $175.60</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="swsh11">
   <header>
     <div class="rank num">33</div>
     <div class="t"><span class="era">Sword &amp; Shield</span><h3>Lost Origin <span class="code">SWSH11</span></h3>
@@ -520,7 +666,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/266459790295" target="_blank" rel="noopener">eBay australian_tcg_collectibles</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$32.65/pack</b> · $1,119.95 + $55.50 fee + $0.00 = $1,175.45</span></li><li><span><a href="https://www.ebay.com.au/itm/278328630211" target="_blank" rel="noopener">eBay clawdily</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$32.88/pack</b> · $28.00 + $2.38 fee + $2.50 = $32.88</span></li><li><span><a href="https://www.kollecter.com.au/products/lost" target="_blank" rel="noopener">Kollecter (Bayswater WA)</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$35.00/pack</b> · $35.00 + $0.00 = $35.00</span></li><li><span><a href="https://www.ebay.com.au/itm/920199404537" target="_blank" rel="noopener">eBay leshy2154</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$36.41/pack</b> · $1,250.00 + $60.70 fee + $0.00 = $1,310.70</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="sv3.5">
   <header>
     <div class="rank num">34</div>
     <div class="t"><span class="era">Scarlet &amp; Violet</span><h3>151 <span class="code">SV3.5</span></h3>
@@ -533,7 +679,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/407309994354" target="_blank" rel="noopener">eBay rebta-36</a> <span class="muted">Booster bundle, 6 packs</span></span><span class="num"><b>$36.81/pack</b> · $207.69 + $13.16 fee + $0.00 = $220.85</span></li><li><span><a href="https://www.ebay.com.au/itm/237142681972" target="_blank" rel="noopener">eBay zachsta103</a> <span class="muted">Booster bundle, 6 packs</span></span><span class="num"><b>$36.84/pack</b> · $207.89 + $13.17 fee + $0.00 = $221.06</span></li><li><span><a href="https://www.ebay.com.au/itm/156547268056" target="_blank" rel="noopener">eBay pdeo3628</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$37.34/pack</b> · $21.89 + $2.01 fee + $13.44 = $37.34</span></li><li><span><a href="https://www.ebay.com.au/itm/407389973313" target="_blank" rel="noopener">eBay zesper42</a> <span class="muted">Booster bundle, 6 packs</span></span><span class="num"><b>$38.63/pack</b> · $218.00 + $13.78 fee + $0.00 = $231.78</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="sv4.5">
   <header>
     <div class="rank num">35</div>
     <div class="t"><span class="era">Scarlet &amp; Violet</span><h3>Paldean Fates <span class="code">SV4.5</span></h3>
@@ -546,7 +692,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/820532957491" target="_blank" rel="noopener">eBay shinygarycards</a> <span class="muted">Booster bundle, 6 packs</span></span><span class="num"><b>$42.52/pack</b> · $240.00 + $15.10 fee + $0.00 = $255.10</span></li><li><span><a href="https://www.gameology.com.au/products/pokemon-tcg-scarlet-violet-paldean-fates-single-booster-pack-bundle-of-5-packs" target="_blank" rel="noopener">Gameology</a> <span class="muted">Booster bundle, 6 packs</span></span><span class="num"><b>$42.99/pack</b> · $249.95 + $8.00 = $257.95</span></li><li><span><a href="https://www.ebay.com.au/itm/800807709755" target="_blank" rel="noopener">eBay sprunkles</a> <span class="muted">Booster bundle, 12 packs</span></span><span class="num"><b>$43.25/pack</b> · $489.00 + $30.04 fee + $0.00 = $519.04</span></li><li><span><a href="https://www.ebay.com.au/itm/840205906890" target="_blank" rel="noopener">eBay samcho-75</a> <span class="muted">Booster bundle, 6 packs</span></span><span class="num"><b>$43.31/pack</b> · $244.50 + $15.37 fee + $0.00 = $259.87</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="swsh12.5">
   <header>
     <div class="rank num">36</div>
     <div class="t"><span class="era">Sword &amp; Shield</span><h3>Crown Zenith <span class="code">SWSH12.5</span></h3>
@@ -559,7 +705,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/157995567495" target="_blank" rel="noopener">eBay jeffre_yyyy</a> <span class="muted">Collection, 5 packs</span></span><span class="num"><b>$47.48/pack</b> · $223.30 + $14.10 fee + $0.00 = $237.40</span></li><li><span><a href="https://www.ebay.com.au/itm/278371995215" target="_blank" rel="noopener">eBay apache117x</a> <span class="muted">3-pack blister, 6 packs</span></span><span class="num"><b>$48.70/pack</b> · $275.00 + $17.20 fee + $0.00 = $292.20</span></li><li><span><a href="https://www.ebay.com.au/itm/801044687497" target="_blank" rel="noopener">eBay tcgrehomingcentre</a> <span class="muted">Collection, 5 packs</span></span><span class="num"><b>$48.90/pack</b> · $229.99 + $14.50 fee + $0.00 = $244.49</span></li><li><span><a href="https://www.ebay.com.au/itm/287412607587" target="_blank" rel="noopener">eBay sonofhercules</a> <span class="muted">Collection, 5 packs</span></span><span class="num"><b>$51.02/pack</b> · $239.99 + $15.10 fee + $0.00 = $255.09</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="swsh07">
   <header>
     <div class="rank num">37</div>
     <div class="t"><span class="era">Sword &amp; Shield</span><h3>Evolving Skies <span class="code">SWSH07</span></h3>
@@ -573,11 +719,11 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   
 </article></div>
   <div id="view-era" class="eras" hidden><section class="era-group"><div class="era-head"><h2>Mega Evolution</h2>
-  <span class="muted">5 sets · newest first, number = cheapest rank in era · from <b class="num">$14.14</b> per pack</span></div>
+  <span class="muted">4 sets · newest first, number = cheapest rank in era · from <b class="num">$14.14</b> per pack</span></div>
   <div class="list">
-<article class="box">
+<article class="box" data-code="30c">
   <header>
-    <div class="rank num">5</div>
+    <div class="rank num">4</div>
     <div class="t"><span class="era">Mega Evolution</span><h3>30th Celebration <span class="code">30C</span></h3>
       <span class="kind">Booster bundle · 6 packs</span>
       <a href="https://www.ebay.com.au/itm/900211893282" target="_blank" rel="noopener">eBay necromancerbarnowl</a><span class="muted"> · 423 feedback, 100%</span>
@@ -588,7 +734,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/900197836081" target="_blank" rel="noopener">eBay meimei211</a> <span class="muted">Collection, 4 packs</span></span><span class="num"><b>$18.62/pack</b> · $69.60 + $4.88 fee + $0.00 = $74.48</span></li><li><span><a href="https://www.ebay.com.au/itm/880248005956" target="_blank" rel="noopener">eBay greens_signature_trading</a> <span class="muted">Collection, 4 packs</span></span><span class="num"><b>$18.62/pack</b> · $69.60 + $4.88 fee + $0.00 = $74.48</span></li><li><span><a href="https://www.ebay.com.au/itm/336972190611" target="_blank" rel="noopener">eBay superleaf</a> <span class="muted">Collection, 4 packs</span></span><span class="num"><b>$18.73/pack</b> · $70.00 + $4.90 fee + $0.00 = $74.90</span></li><li><span><a href="https://www.ebay.com.au/itm/940193543691" target="_blank" rel="noopener">eBay huyjoo</a> <span class="muted">Booster bundle, 6 packs</span></span><span class="num"><b>$19.90/pack</b> · $112.00 + $7.42 fee + $0.00 = $119.42</span></li></ul></details>
   
 </article>
-<article class="box top">
+<article class="box top" data-code="me2.5">
   <header>
     <div class="rank num">1</div>
     <div class="t"><span class="era">Mega Evolution</span><h3>Ascended Heroes <span class="code">ME2.5</span></h3>
@@ -601,9 +747,9 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/237291195268" target="_blank" rel="noopener">eBay vault151au</a> <span class="muted">Booster packs, 14 packs</span></span><span class="num"><b>$14.95/pack</b> · $196.80 + $12.51 fee + $0.00 = $209.31</span></li><li><span><a href="https://www.ebay.com.au/itm/237278655125" target="_blank" rel="noopener">eBay vault151au</a> <span class="muted">Booster packs, 5 packs</span></span><span class="num"><b>$16.69/pack</b> · $78.08 + $5.38 fee + $0.00 = $83.46</span></li><li><span><a href="https://www.ebay.com.au/itm/237278658373" target="_blank" rel="noopener">eBay vault151au</a> <span class="muted">Booster packs, 3 packs</span></span><span class="num"><b>$16.96/pack</b> · $47.34 + $3.54 fee + $0.00 = $50.88</span></li><li><span><a href="https://www.ebay.com.au/itm/257909900760" target="_blank" rel="noopener">eBay isellstuffhey</a> <span class="muted">3-pack blister, 15 packs</span></span><span class="num"><b>$17.01/pack</b> · $240.00 + $15.10 fee + $0.00 = $255.10</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="me02">
   <header>
-    <div class="rank num">3</div>
+    <div class="rank num">2</div>
     <div class="t"><span class="era">Mega Evolution</span><h3>Phantasmal Flames <span class="code">ME02</span></h3>
       <span class="kind">Booster box · 36 packs</span>
       <a href="https://www.ebay.com.au/itm/407414416418" target="_blank" rel="noopener">eBay jaygee313</a><span class="muted"> · 16 feedback, 100%</span>
@@ -614,9 +760,9 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/237248890396" target="_blank" rel="noopener">eBay collectibleshunting</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$15.87/pack</b> · $539.00 + $32.26 fee + $0.00 = $571.26</span></li><li><span><a href="https://www.ebay.com.au/itm/267755647469" target="_blank" rel="noopener">eBay bad_harold</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$15.91/pack</b> · $529.00 + $31.86 fee + $12.00 = $572.86</span></li><li><span><a href="https://www.ebay.com.au/itm/336952338757" target="_blank" rel="noopener">eBay ellisfrompunchy</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$15.96/pack</b> · $542.17 + $32.39 fee + $0.00 = $574.56</span></li><li><span><a href="https://www.ebay.com.au/itm/880250727989" target="_blank" rel="noopener">eBay greens_signature_trading</a> <span class="muted">Booster packs, 5 packs</span></span><span class="num"><b>$16.04/pack</b> · $75.00 + $5.20 fee + $0.00 = $80.20</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="me01">
   <header>
-    <div class="rank num">4</div>
+    <div class="rank num">3</div>
     <div class="t"><span class="era">Mega Evolution</span><h3>Mega Evolution (base) <span class="code">ME01</span></h3>
       <span class="kind">Booster pack · 1 pack</span>
       <a href="https://www.ebay.com.au/itm/336914009353" target="_blank" rel="noopener">eBay zam_and_co</a><span class="muted"> · 369 feedback, 99%</span>
@@ -626,23 +772,10 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <div class="cost num"><span>Price $7.85</span><span>eBay fee $0.93</span><span>Postage $6.89</span><span class="tot">Total $15.67</span></div>
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/287799778556" target="_blank" rel="noopener">eBay findsaustralia</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$21.89/pack</b> · $19.99 + $1.90 fee + $0.00 = $21.89</span></li><li><span><a href="https://www.ebay.com.au/itm/920092906295" target="_blank" rel="noopener">eBay kels.1</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$23.60/pack</b> · $20.00 + $1.90 fee + $1.70 = $23.60</span></li><li><span><a href="https://www.ebay.com.au/itm/327430078582" target="_blank" rel="noopener">eBay card_antics</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$24.01/pack</b> · $21.99 + $2.02 fee + $0.00 = $24.01</span></li><li><span><a href="https://grailborne.com.au/products/pokemon-tcg-mega-evolution-booster-bundle" target="_blank" rel="noopener">Grailborne</a> <span class="muted">Booster bundle, 6 packs</span></span><span class="num"><b>$24.49/pack</b> · $129.00 + $17.95 = $146.95</span></li></ul></details>
   
-</article>
-<article class="box">
-  <header>
-    <div class="rank num">2</div>
-    <div class="t"><span class="era">Mega Evolution</span><h3>Flowing Fists <span class="code">new</span></h3>
-      <span class="kind">Booster bundle · 6 packs</span>
-      <a href="https://www.ebay.com.au/itm/287579630775" target="_blank" rel="noopener">eBay pocketvaultau</a><span class="muted"> · 94 feedback, 100%</span>
-      <div class="tags"></div></div>
-    <div class="pp"><b class="num">$15.03</b><span>per pack</span></div>
-  </header>
-  <div class="cost num"><span>Price $75.00</span><span>eBay fee $5.20</span><span>Postage $10.00</span><span class="tot">Total $90.20</span></div>
-  <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/407460603369" target="_blank" rel="noopener">eBay thesealedshelfau</a> <span class="muted">Elite Trainer Box, 9 packs</span></span><span class="num"><b>$16.95/pack</b> · $96.10 + $6.47 fee + $50.00 = $152.57</span></li><li><span><a href="https://www.ebay.com.au/itm/407460663569" target="_blank" rel="noopener">eBay thesealedshelfau</a> <span class="muted">Elite Trainer Box, 9 packs</span></span><span class="num"><b>$16.95/pack</b> · $96.10 + $6.47 fee + $50.00 = $152.57</span></li><li><span><a href="https://www.ebay.com.au/itm/407460663813" target="_blank" rel="noopener">eBay thesealedshelfau</a> <span class="muted">Elite Trainer Box, 9 packs</span></span><span class="num"><b>$16.95/pack</b> · $96.10 + $6.47 fee + $50.00 = $152.57</span></li><li><span><a href="https://www.ebay.com.au/itm/407460664613" target="_blank" rel="noopener">eBay thesealedshelfau</a> <span class="muted">Elite Trainer Box, 9 packs</span></span><span class="num"><b>$16.95/pack</b> · $96.10 + $6.47 fee + $50.00 = $152.57</span></li></ul></details>
-  
 </article></div></section><section class="era-group"><div class="era-head"><h2>Scarlet &amp; Violet</h2>
   <span class="muted">15 sets · newest first, number = cheapest rank in era · from <b class="num">$11.53</b> per pack</span></div>
   <div class="list">
-<article class="box">
+<article class="box" data-code="sv10.5">
   <header>
     <div class="rank num">10</div>
     <div class="t"><span class="era">Scarlet &amp; Violet</span><h3>Black Bolt <span class="code">SV10.5</span></h3>
@@ -655,7 +788,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/840261941473" target="_blank" rel="noopener">eBay rojodo</a> <span class="muted">Booster packs, 6 packs</span></span><span class="num"><b>$18.66/pack</b> · $104.99 + $7.00 fee + $0.00 = $111.99</span></li><li><span><a href="https://www.ebay.com.au/itm/880247897628" target="_blank" rel="noopener">eBay ufhxifut</a> <span class="muted">Booster packs, 6 packs</span></span><span class="num"><b>$18.67/pack</b> · $105.00 + $7.00 fee + $0.00 = $112.00</span></li><li><span><a href="https://www.ebay.com.au/itm/940170769499" target="_blank" rel="noopener">eBay sydney_collector</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$19.20/pack</b> · $17.50 + $1.70 fee + $0.00 = $19.20</span></li><li><span><a href="https://www.ebay.com.au/itm/336943092900" target="_blank" rel="noopener">eBay dreamzt.c.g</a> <span class="muted">Booster packs, 6 packs</span></span><span class="num"><b>$20.94/pack</b> · $108.82 + $7.23 fee + $9.60 = $125.65</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="sv10.5">
   <header>
     <div class="rank num">13</div>
     <div class="t"><span class="era">Scarlet &amp; Violet</span><h3>White Flare <span class="code">SV10.5</span></h3>
@@ -668,7 +801,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://grailborne.com.au/products/pokemon-tcg-scarlet-violet-white-flare-booster-bundle" target="_blank" rel="noopener">Grailborne</a> <span class="muted">Booster bundle, 6 packs</span></span><span class="num"><b>$26.16/pack</b> · $139.00 + $17.95 = $156.95</span></li><li><span><a href="https://www.ebay.com.au/itm/820498719403" target="_blank" rel="noopener">eBay shinygarycards</a> <span class="muted">Booster bundle, 6 packs</span></span><span class="num"><b>$28.38/pack</b> · $160.00 + $10.30 fee + $0.00 = $170.30</span></li><li><span><a href="https://www.ebay.com.au/itm/206437560135" target="_blank" rel="noopener">eBay apexcollectionsnco</a> <span class="muted">Booster bundle, 6 packs</span></span><span class="num"><b>$33.68/pack</b> · $189.99 + $12.10 fee + $0.00 = $202.09</span></li><li><span><a href="https://grailborne.com.au/products/pokemon-tcg-scarlet-violet-white-flare-elite-trainer-box" target="_blank" rel="noopener">Grailborne</a> <span class="muted">Elite Trainer Box, 9 packs</span></span><span class="num"><b>$36.33/pack</b> · $309.00 + $17.95 = $326.95</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="sv10">
   <header>
     <div class="rank num">9</div>
     <div class="t"><span class="era">Scarlet &amp; Violet</span><h3>Destined Rivals <span class="code">SV10</span></h3>
@@ -681,7 +814,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/307362185052" target="_blank" rel="noopener">eBay i24_collections</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$17.49/pack</b> · $579.95 + $33.90 fee + $15.95 = $629.80</span></li><li><span><a href="https://www.ebay.com.au/itm/407348202695" target="_blank" rel="noopener">eBay stevo120</a> <span class="muted">Booster bundle, 6 packs</span></span><span class="num"><b>$18.40/pack</b> · $90.80 + $6.15 fee + $13.44 = $110.39</span></li><li><span><a href="https://www.ebay.com.au/itm/307228869593" target="_blank" rel="noopener">eBay ansta-1880</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$18.48/pack</b> · $629.50 + $35.88 fee + $0.00 = $665.38</span></li><li><span><a href="https://www.ebay.com.au/itm/900131481595" target="_blank" rel="noopener">eBay dm_au_5bydsk</a> <span class="muted">Build &amp; Battle box, 8 packs</span></span><span class="num"><b>$18.64/pack</b> · $140.00 + $9.10 fee + $0.00 = $149.10</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="sv8.5">
   <header>
     <div class="rank num">12</div>
     <div class="t"><span class="era">Scarlet &amp; Violet</span><h3>Prismatic Evolutions <span class="code">SV8.5</span></h3>
@@ -694,7 +827,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/168937975217" target="_blank" rel="noopener">eBay milney-7</a> <span class="muted">Booster bundle, 6 packs</span></span><span class="num"><b>$25.52/pack</b> · $143.80 + $9.33 fee + $0.00 = $153.13</span></li><li><span><a href="https://www.ebay.com.au/itm/377656698005" target="_blank" rel="noopener">eBay valuemart_au</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$25.81/pack</b> · $23.69 + $2.12 fee + $0.00 = $25.81</span></li><li><span><a href="https://www.ebay.com.au/itm/366905344130" target="_blank" rel="noopener">eBay accy987</a> <span class="muted">Booster bundle, 6 packs</span></span><span class="num"><b>$26.27/pack</b> · $148.04 + $9.58 fee + $0.00 = $157.62</span></li><li><span><a href="https://www.ebay.com.au/itm/117572068282" target="_blank" rel="noopener">eBay kb31715</a> <span class="muted">Elite Trainer Box, 9 packs</span></span><span class="num"><b>$26.57/pack</b> · $224.97 + $14.20 fee + $0.00 = $239.17</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="sv08">
   <header>
     <div class="rank num">2</div>
     <div class="t"><span class="era">Scarlet &amp; Violet</span><h3>Surging Sparks <span class="code">SV08</span></h3>
@@ -707,7 +840,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/840240327287" target="_blank" rel="noopener">eBay jboogies</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$12.49/pack</b> · $423.64 + $26.12 fee + $0.00 = $449.76</span></li><li><span><a href="https://www.ebay.com.au/itm/366739873786" target="_blank" rel="noopener">eBay jensene_1</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$12.52/pack</b> · $424.70 + $26.18 fee + $0.00 = $450.88</span></li><li><span><a href="https://www.ebay.com.au/itm/358491183772" target="_blank" rel="noopener">eBay cardvault.tcg</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$12.65/pack</b> · $412.99 + $25.48 fee + $16.99 = $455.46</span></li><li><span><a href="https://www.ebay.com.au/itm/257887537893" target="_blank" rel="noopener">eBay pokemoncardsaustralia</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$12.68/pack</b> · $430.00 + $26.50 fee + $0.00 = $456.50</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="sv07">
   <header>
     <div class="rank num">4</div>
     <div class="t"><span class="era">Scarlet &amp; Violet</span><h3>Stellar Crown <span class="code">SV07</span></h3>
@@ -720,7 +853,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/800986942763" target="_blank" rel="noopener">eBay tinotra-14</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$13.15/pack</b> · $445.90 + $27.45 fee + $0.00 = $473.35</span></li><li><span><a href="https://www.ebay.com.au/itm/920257380889" target="_blank" rel="noopener">eBay 00pullz</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$13.96/pack</b> · $465.00 + $28.60 fee + $9.00 = $502.60</span></li><li><span><a href="https://www.ebay.com.au/itm/327498980774" target="_blank" rel="noopener">eBay chands94</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$14.03/pack</b> · $459.00 + $28.24 fee + $17.82 = $505.06</span></li><li><span><a href="https://www.ebay.com.au/itm/257894931428" target="_blank" rel="noopener">eBay jimspokeshop</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$14.14/pack</b> · $11.10 + $1.19 fee + $1.85 = $14.14</span></li></ul></details>
   
 </article>
-<article class="box top">
+<article class="box top" data-code="sv6.5">
   <header>
     <div class="rank num">1</div>
     <div class="t"><span class="era">Scarlet &amp; Violet</span><h3>Shrouded Fable <span class="code">SV6.5</span></h3>
@@ -733,7 +866,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/860155288297" target="_blank" rel="noopener">eBay maccas_collectibles</a> <span class="muted">Booster bundle, 30 packs</span></span><span class="num"><b>$13.01/pack</b> · $367.67 + $22.76 fee + $0.00 = $390.43</span></li><li><span><a href="https://www.ebay.com.au/itm/407261118045" target="_blank" rel="noopener">eBay the.media.vault</a> <span class="muted">Booster bundle, 12 packs</span></span><span class="num"><b>$13.31/pack</b> · $150.00 + $9.70 fee + $0.00 = $159.70</span></li><li><span><a href="https://www.ebay.com.au/itm/147662157135" target="_blank" rel="noopener">eBay ga_524740</a> <span class="muted">Booster bundle, 6 packs</span></span><span class="num"><b>$13.70/pack</b> · $76.88 + $5.31 fee + $0.00 = $82.19</span></li><li><span><a href="https://www.ebay.com.au/itm/960021538498" target="_blank" rel="noopener">eBay elite_hobby_vault</a> <span class="muted">Booster bundle, 12 packs</span></span><span class="num"><b>$13.84/pack</b> · $144.99 + $9.40 fee + $11.70 = $166.09</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="sv06">
   <header>
     <div class="rank num">7</div>
     <div class="t"><span class="era">Scarlet &amp; Violet</span><h3>Twilight Masquerade <span class="code">SV06</span></h3>
@@ -746,7 +879,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/940159892634" target="_blank" rel="noopener">eBay pullstorm.tcg</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$14.40/pack</b> · $488.30 + $30.00 fee + $0.00 = $518.30</span></li><li><span><a href="https://www.ebay.com.au/itm/327534598864" target="_blank" rel="noopener">eBay mobar-6</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$14.74/pack</b> · $500.00 + $30.70 fee + $0.00 = $530.70</span></li><li><span><a href="https://www.ebay.com.au/itm/920293327872" target="_blank" rel="noopener">eBay sealedstacker</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$14.77/pack</b> · $488.30 + $30.00 fee + $13.44 = $531.74</span></li><li><span><a href="https://www.ebay.com.au/itm/287784568535" target="_blank" rel="noopener">eBay micky_boy355</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$15.02/pack</b> · $509.50 + $31.08 fee + $0.00 = $540.58</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="sv05">
   <header>
     <div class="rank num">6</div>
     <div class="t"><span class="era">Scarlet &amp; Violet</span><h3>Temporal Forces <span class="code">SV05</span></h3>
@@ -759,7 +892,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/800331035791" target="_blank" rel="noopener">eBay scuba_-_steve</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$13.42/pack</b> · $439.95 + $27.10 fee + $16.00 = $483.05</span></li><li><span><a href="https://www.ebay.com.au/itm/366848651689" target="_blank" rel="noopener">eBay orange-tcg</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$13.47/pack</b> · $440.00 + $27.10 fee + $17.82 = $484.92</span></li><li><span><a href="https://www.ebay.com.au/itm/366596536162" target="_blank" rel="noopener">eBay xclusivgamingtcg</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$13.55/pack</b> · $450.00 + $27.70 fee + $9.95 = $487.65</span></li><li><span><a href="https://www.ebay.com.au/itm/147723315134" target="_blank" rel="noopener">eBay aus.card.king</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$13.56/pack</b> · $459.99 + $28.30 fee + $0.00 = $488.29</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="sv4.5">
   <header>
     <div class="rank num">15</div>
     <div class="t"><span class="era">Scarlet &amp; Violet</span><h3>Paldean Fates <span class="code">SV4.5</span></h3>
@@ -772,7 +905,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/820532957491" target="_blank" rel="noopener">eBay shinygarycards</a> <span class="muted">Booster bundle, 6 packs</span></span><span class="num"><b>$42.52/pack</b> · $240.00 + $15.10 fee + $0.00 = $255.10</span></li><li><span><a href="https://www.gameology.com.au/products/pokemon-tcg-scarlet-violet-paldean-fates-single-booster-pack-bundle-of-5-packs" target="_blank" rel="noopener">Gameology</a> <span class="muted">Booster bundle, 6 packs</span></span><span class="num"><b>$42.99/pack</b> · $249.95 + $8.00 = $257.95</span></li><li><span><a href="https://www.ebay.com.au/itm/800807709755" target="_blank" rel="noopener">eBay sprunkles</a> <span class="muted">Booster bundle, 12 packs</span></span><span class="num"><b>$43.25/pack</b> · $489.00 + $30.04 fee + $0.00 = $519.04</span></li><li><span><a href="https://www.ebay.com.au/itm/840205906890" target="_blank" rel="noopener">eBay samcho-75</a> <span class="muted">Booster bundle, 6 packs</span></span><span class="num"><b>$43.31/pack</b> · $244.50 + $15.37 fee + $0.00 = $259.87</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="sv04">
   <header>
     <div class="rank num">5</div>
     <div class="t"><span class="era">Scarlet &amp; Violet</span><h3>Paradox Rift <span class="code">SV04</span></h3>
@@ -785,7 +918,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/307354437835" target="_blank" rel="noopener">eBay harvschase</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$13.15/pack</b> · $445.90 + $27.45 fee + $0.00 = $473.35</span></li><li><span><a href="https://www.ebay.com.au/itm/128272065641" target="_blank" rel="noopener">eBay 11.brenton</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$13.15/pack</b> · $445.90 + $27.45 fee + $0.00 = $473.35</span></li><li><span><a href="https://www.ebay.com.au/itm/138024331137" target="_blank" rel="noopener">eBay pendragon_collectibles</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$13.27/pack</b> · $450.00 + $27.70 fee + $0.00 = $477.70</span></li><li><span><a href="https://www.ebay.com.au/itm/860246028390" target="_blank" rel="noopener">eBay aussie_cards74</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$13.35/pack</b> · $439.95 + $27.10 fee + $13.44 = $480.49</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="sv3.5">
   <header>
     <div class="rank num">14</div>
     <div class="t"><span class="era">Scarlet &amp; Violet</span><h3>151 <span class="code">SV3.5</span></h3>
@@ -798,7 +931,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/407309994354" target="_blank" rel="noopener">eBay rebta-36</a> <span class="muted">Booster bundle, 6 packs</span></span><span class="num"><b>$36.81/pack</b> · $207.69 + $13.16 fee + $0.00 = $220.85</span></li><li><span><a href="https://www.ebay.com.au/itm/237142681972" target="_blank" rel="noopener">eBay zachsta103</a> <span class="muted">Booster bundle, 6 packs</span></span><span class="num"><b>$36.84/pack</b> · $207.89 + $13.17 fee + $0.00 = $221.06</span></li><li><span><a href="https://www.ebay.com.au/itm/156547268056" target="_blank" rel="noopener">eBay pdeo3628</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$37.34/pack</b> · $21.89 + $2.01 fee + $13.44 = $37.34</span></li><li><span><a href="https://www.ebay.com.au/itm/407389973313" target="_blank" rel="noopener">eBay zesper42</a> <span class="muted">Booster bundle, 6 packs</span></span><span class="num"><b>$38.63/pack</b> · $218.00 + $13.78 fee + $0.00 = $231.78</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="sv03">
   <header>
     <div class="rank num">8</div>
     <div class="t"><span class="era">Scarlet &amp; Violet</span><h3>Obsidian Flames <span class="code">SV03</span></h3>
@@ -811,7 +944,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/138038631181" target="_blank" rel="noopener">eBay hunter_9574</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$16.33/pack</b> · $555.00 + $32.90 fee + $0.00 = $587.90</span></li><li><span><a href="https://cardboardvault.au/products/1x-obsidian-flames-booster-box" target="_blank" rel="noopener">Cardboard Vault</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$16.67/pack</b> · $600.00 + $0.00 = $600.00</span></li><li><span><a href="https://www.ebay.com.au/itm/940121581096" target="_blank" rel="noopener">eBay pullstorm.tcg</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$16.83/pack</b> · $572.30 + $33.59 fee + $0.00 = $605.89</span></li><li><span><a href="https://www.ebay.com.au/itm/366475581852" target="_blank" rel="noopener">eBay garyoakcollections</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$17.09/pack</b> · $581.18 + $33.95 fee + $0.00 = $615.13</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="sv02">
   <header>
     <div class="rank num">11</div>
     <div class="t"><span class="era">Scarlet &amp; Violet</span><h3>Paldea Evolved <span class="code">SV02</span></h3>
@@ -824,7 +957,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/358610008014" target="_blank" rel="noopener">eBay nickm_3008</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$20.52/pack</b> · $699.99 + $38.70 fee + $0.00 = $738.69</span></li><li><span><a href="https://www.ebay.com.au/itm/168880573830" target="_blank" rel="noopener">eBay traderscache</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$20.82/pack</b> · $699.95 + $38.70 fee + $10.95 = $749.60</span></li><li><span><a href="https://www.ebay.com.au/itm/287784565587" target="_blank" rel="noopener">eBay micky_boy355</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$20.93/pack</b> · $697.10 + $38.58 fee + $17.82 = $753.50</span></li><li><span><a href="https://www.ebay.com.au/itm/358769258413" target="_blank" rel="noopener">eBay pokedo0</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$20.93/pack</b> · $697.10 + $38.58 fee + $17.82 = $753.50</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="sv01">
   <header>
     <div class="rank num">3</div>
     <div class="t"><span class="era">Scarlet &amp; Violet</span><h3>Scarlet &amp; Violet (base) <span class="code">SV01</span></h3>
@@ -839,7 +972,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
 </article></div></section><section class="era-group"><div class="era-head"><h2>Sword &amp; Shield</h2>
   <span class="muted">17 sets · newest first, number = cheapest rank in era · from <b class="num">$14.14</b> per pack</span></div>
   <div class="list">
-<article class="box">
+<article class="box" data-code="swsh12.5">
   <header>
     <div class="rank num">16</div>
     <div class="t"><span class="era">Sword &amp; Shield</span><h3>Crown Zenith <span class="code">SWSH12.5</span></h3>
@@ -852,7 +985,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/157995567495" target="_blank" rel="noopener">eBay jeffre_yyyy</a> <span class="muted">Collection, 5 packs</span></span><span class="num"><b>$47.48/pack</b> · $223.30 + $14.10 fee + $0.00 = $237.40</span></li><li><span><a href="https://www.ebay.com.au/itm/278371995215" target="_blank" rel="noopener">eBay apache117x</a> <span class="muted">3-pack blister, 6 packs</span></span><span class="num"><b>$48.70/pack</b> · $275.00 + $17.20 fee + $0.00 = $292.20</span></li><li><span><a href="https://www.ebay.com.au/itm/801044687497" target="_blank" rel="noopener">eBay tcgrehomingcentre</a> <span class="muted">Collection, 5 packs</span></span><span class="num"><b>$48.90/pack</b> · $229.99 + $14.50 fee + $0.00 = $244.49</span></li><li><span><a href="https://www.ebay.com.au/itm/287412607587" target="_blank" rel="noopener">eBay sonofhercules</a> <span class="muted">Collection, 5 packs</span></span><span class="num"><b>$51.02/pack</b> · $239.99 + $15.10 fee + $0.00 = $255.09</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="swsh12">
   <header>
     <div class="rank num">12</div>
     <div class="t"><span class="era">Sword &amp; Shield</span><h3>Silver Tempest <span class="code">SWSH12</span></h3>
@@ -865,7 +998,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/278328631039" target="_blank" rel="noopener">eBay clawdily</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$26.52/pack</b> · $22.00 + $2.02 fee + $2.50 = $26.52</span></li><li><span><a href="https://www.ebay.com.au/itm/840173087326" target="_blank" rel="noopener">eBay proud_investments</a> <span class="muted">Booster packs, 4 packs</span></span><span class="num"><b>$29.06/pack</b> · $109.00 + $7.24 fee + $0.00 = $116.24</span></li><li><span><a href="https://www.gameology.com.au/products/silver-tempest-single-booster-pokemon-tcg" target="_blank" rel="noopener">Gameology</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$30.95/pack</b> · $22.95 + $8.00 = $30.95</span></li><li><span><a href="https://www.ebay.com.au/itm/198834634542" target="_blank" rel="noopener">eBay study_of_games</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$33.21/pack</b> · $25.95 + $2.26 fee + $5.00 = $33.21</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="swsh11">
   <header>
     <div class="rank num">15</div>
     <div class="t"><span class="era">Sword &amp; Shield</span><h3>Lost Origin <span class="code">SWSH11</span></h3>
@@ -878,7 +1011,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/266459790295" target="_blank" rel="noopener">eBay australian_tcg_collectibles</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$32.65/pack</b> · $1,119.95 + $55.50 fee + $0.00 = $1,175.45</span></li><li><span><a href="https://www.ebay.com.au/itm/278328630211" target="_blank" rel="noopener">eBay clawdily</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$32.88/pack</b> · $28.00 + $2.38 fee + $2.50 = $32.88</span></li><li><span><a href="https://www.kollecter.com.au/products/lost" target="_blank" rel="noopener">Kollecter (Bayswater WA)</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$35.00/pack</b> · $35.00 + $0.00 = $35.00</span></li><li><span><a href="https://www.ebay.com.au/itm/920199404537" target="_blank" rel="noopener">eBay leshy2154</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$36.41/pack</b> · $1,250.00 + $60.70 fee + $0.00 = $1,310.70</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="swsh10.5">
   <header>
     <div class="rank num">9</div>
     <div class="t"><span class="era">Sword &amp; Shield</span><h3>Pokemon GO <span class="code">SWSH10.5</span></h3>
@@ -891,7 +1024,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/236806865188" target="_blank" rel="noopener">eBay lewdenscollectables</a> <span class="muted">Booster bundle, 6 packs</span></span><span class="num"><b>$23.97/pack</b> · $135.00 + $8.80 fee + $0.00 = $143.80</span></li><li><span><a href="https://www.ebay.com.au/itm/920300154981" target="_blank" rel="noopener">eBay tlennyy</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$24.02/pack</b> · $22.00 + $2.02 fee + $0.00 = $24.02</span></li><li><span><a href="https://www.ebay.com.au/itm/880219552301" target="_blank" rel="noopener">eBay millenniumtrading01</a> <span class="muted">Elite Trainer Box, 30 packs</span></span><span class="num"><b>$25.24/pack</b> · $697.10 + $38.58 fee + $21.52 = $757.20</span></li><li><span><a href="https://www.ebay.com.au/itm/298730978067" target="_blank" rel="noopener">eBay mehungry</a> <span class="muted">Booster packs, 20 packs</span></span><span class="num"><b>$26.53/pack</b> · $499.95 + $30.70 fee + $0.00 = $530.65</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="swsh10">
   <header>
     <div class="rank num">2</div>
     <div class="t"><span class="era">Sword &amp; Shield</span><h3>Astral Radiance <span class="code">SWSH10</span></h3>
@@ -904,7 +1037,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/287465783523" target="_blank" rel="noopener">eBay jnonz96</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$14.58/pack</b> · $477.70 + $29.36 fee + $17.82 = $524.88</span></li><li><span><a href="https://www.ebay.com.au/itm/358740351823" target="_blank" rel="noopener">eBay dytay-85</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$14.59/pack</b> · $495.00 + $30.40 fee + $0.00 = $525.40</span></li><li><span><a href="https://www.ebay.com.au/itm/287807732030" target="_blank" rel="noopener">eBay wazascardscollectables</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$14.71/pack</b> · $498.90 + $30.63 fee + $0.00 = $529.53</span></li><li><span><a href="https://www.ebay.com.au/itm/307290344206" target="_blank" rel="noopener">eBay milescardsupply</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$14.75/pack</b> · $480.00 + $29.50 fee + $21.52 = $531.02</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="swsh09">
   <header>
     <div class="rank num">13</div>
     <div class="t"><span class="era">Sword &amp; Shield</span><h3>Brilliant Stars <span class="code">SWSH09</span></h3>
@@ -917,7 +1050,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/801080882663" target="_blank" rel="noopener">eBay lachtech</a> <span class="muted">Booster packs, 4 packs</span></span><span class="num"><b>$26.30/pack</b> · $90.79 + $6.15 fee + $8.26 = $105.20</span></li><li><span><a href="https://www.ebay.com.au/itm/366876309252" target="_blank" rel="noopener">eBay mediaking00</a> <span class="muted">Booster packs, 4 packs</span></span><span class="num"><b>$26.54/pack</b> · $99.49 + $6.67 fee + $0.00 = $106.16</span></li><li><span><a href="https://www.ebay.com.au/itm/236806859927" target="_blank" rel="noopener">eBay lewdenscollectables</a> <span class="muted">Booster packs, 4 packs</span></span><span class="num"><b>$26.66/pack</b> · $99.95 + $6.70 fee + $0.00 = $106.65</span></li><li><span><a href="https://www.ebay.com.au/itm/128083973386" target="_blank" rel="noopener">eBay snorlax_jnr</a> <span class="muted">Booster packs, 4 packs</span></span><span class="num"><b>$26.68/pack</b> · $100.00 + $6.70 fee + $0.00 = $106.70</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="swsh08">
   <header>
     <div class="rank num">14</div>
     <div class="t"><span class="era">Sword &amp; Shield</span><h3>Fusion Strike <span class="code">SWSH08</span></h3>
@@ -930,7 +1063,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/900200534626" target="_blank" rel="noopener">eBay xangelus99</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$32.49/pack</b> · $29.99 + $2.50 fee + $0.00 = $32.49</span></li><li><span><a href="https://www.ebay.com.au/itm/168462853404" target="_blank" rel="noopener">eBay mike2723410</a> <span class="muted">Booster packs, 4 packs</span></span><span class="num"><b>$39.90/pack</b> · $149.90 + $9.69 fee + $0.00 = $159.59</span></li><li><span><a href="https://www.ebay.com.au/itm/237224167478" target="_blank" rel="noopener">eBay collectibleshunting</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$43.60/pack</b> · $1,499.00 + $70.66 fee + $0.00 = $1,569.66</span></li><li><span><a href="https://www.ebay.com.au/itm/236806870930" target="_blank" rel="noopener">eBay lewdenscollectables</a> <span class="muted">Booster packs, 4 packs</span></span><span class="num"><b>$43.90/pack</b> · $165.00 + $10.60 fee + $0.00 = $175.60</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="cel25">
   <header>
     <div class="rank num">3</div>
     <div class="t"><span class="era">Sword &amp; Shield</span><h3>Celebrations <span class="code">CEL25</span></h3>
@@ -943,7 +1076,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/800843337167" target="_blank" rel="noopener">eBay tra-8260</a> <span class="muted">Booster bundle, 6 packs</span></span><span class="num"><b>$23.96/pack</b> · $134.99 + $8.80 fee + $0.00 = $143.79</span></li><li><span><a href="https://www.ebay.com.au/itm/237219184396" target="_blank" rel="noopener">eBay lumcs_1</a> <span class="muted">Collection, 4 packs</span></span><span class="num"><b>$29.32/pack</b> · $110.00 + $7.30 fee + $0.00 = $117.30</span></li><li><span><a href="https://www.ebay.com.au/itm/860010528291" target="_blank" rel="noopener">eBay batene62</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$48.39/pack</b> · $44.99 + $3.40 fee + $0.00 = $48.39</span></li><li><span><a href="https://www.ebay.com.au/itm/257844978131" target="_blank" rel="noopener">eBay glytchtcg</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$48.40/pack</b> · $45.00 + $3.40 fee + $0.00 = $48.40</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="swsh07">
   <header>
     <div class="rank num">17</div>
     <div class="t"><span class="era">Sword &amp; Shield</span><h3>Evolving Skies <span class="code">SWSH07</span></h3>
@@ -956,7 +1089,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/117516969591" target="_blank" rel="noopener">eBay 2014.rocho</a> <span class="muted">Booster packs, 2 packs</span></span><span class="num"><b>$82.28/pack</b> · $144.00 + $9.34 fee + $11.21 = $164.55</span></li><li><span><a href="https://www.ebay.com.au/itm/278328632224" target="_blank" rel="noopener">eBay clawdily</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$82.70/pack</b> · $75.00 + $5.20 fee + $2.50 = $82.70</span></li><li><span><a href="https://www.ebay.com.au/itm/117490759608" target="_blank" rel="noopener">eBay majawi88</a> <span class="muted">Booster packs, 4 packs</span></span><span class="num"><b>$87.36/pack</b> · $329.00 + $20.44 fee + $0.00 = $349.44</span></li><li><span><a href="https://www.ebay.com.au/itm/860160117346" target="_blank" rel="noopener">eBay yam_tcg</a> <span class="muted">Booster packs, 4 packs</span></span><span class="num"><b>$93.75/pack</b> · $350.00 + $21.70 fee + $3.30 = $375.00</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="swsh06">
   <header>
     <div class="rank num">7</div>
     <div class="t"><span class="era">Sword &amp; Shield</span><h3>Chilling Reign <span class="code">SWSH06</span></h3>
@@ -969,7 +1102,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/277996529171" target="_blank" rel="noopener">eBay andchu123</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$22.38/pack</b> · $750.00 + $40.70 fee + $15.00 = $805.70</span></li><li><span><a href="https://www.ebay.com.au/itm/167961401645" target="_blank" rel="noopener">eBay two.mercantile</a> <span class="muted">Booster packs, 5 packs</span></span><span class="num"><b>$22.76/pack</b> · $106.70 + $7.10 fee + $0.00 = $113.80</span></li><li><span><a href="https://www.ebay.com.au/itm/389065687395" target="_blank" rel="noopener">eBay travlrcharm</a> <span class="muted">Booster packs, 7 packs</span></span><span class="num"><b>$22.81/pack</b> · $150.00 + $9.70 fee + $0.00 = $159.70</span></li><li><span><a href="https://www.ebay.com.au/itm/287504843121" target="_blank" rel="noopener">eBay dw.collectables</a> <span class="muted">Booster packs, 5 packs</span></span><span class="num"><b>$22.97/pack</b> · $95.00 + $6.40 fee + $13.44 = $114.84</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="swsh05">
   <header>
     <div class="rank num">6</div>
     <div class="t"><span class="era">Sword &amp; Shield</span><h3>Battle Styles <span class="code">SWSH05</span></h3>
@@ -982,7 +1115,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/236316876207" target="_blank" rel="noopener">eBay penna_5256</a> <span class="muted">Booster packs, 8 packs</span></span><span class="num"><b>$18.52/pack</b> · $125.00 + $8.20 fee + $15.00 = $148.20</span></li><li><span><a href="https://www.ebay.com.au/itm/205780005458" target="_blank" rel="noopener">eBay tra.coll</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$18.63/pack</b> · $634.70 + $36.09 fee + $0.00 = $670.79</span></li><li><span><a href="https://www.ebay.com.au/itm/136490934627" target="_blank" rel="noopener">eBay tofu_collectss</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$19.62/pack</b> · $650.00 + $36.70 fee + $19.75 = $706.45</span></li><li><span><a href="https://www.ebay.com.au/itm/236316875160" target="_blank" rel="noopener">eBay penna_5256</a> <span class="muted">Booster packs, 4 packs</span></span><span class="num"><b>$19.82/pack</b> · $60.00 + $4.30 fee + $15.00 = $79.30</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="swsh4.5">
   <header>
     <div class="rank num">8</div>
     <div class="t"><span class="era">Sword &amp; Shield</span><h3>Shining Fates <span class="code">SWSH4.5</span></h3>
@@ -995,7 +1128,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/227600767184" target="_blank" rel="noopener">eBay us424249</a> <span class="muted">Elite Trainer Box, 10 packs</span></span><span class="num"><b>$22.40/pack</b> · $210.70 + $13.34 fee + $0.00 = $224.04</span></li><li><span><a href="https://www.ebay.com.au/itm/820395342956" target="_blank" rel="noopener">eBay ashs_stashs</a> <span class="muted">Booster packs, 4 packs</span></span><span class="num"><b>$22.70/pack</b> · $85.00 + $5.80 fee + $0.00 = $90.80</span></li><li><span><a href="https://www.ebay.com.au/itm/307363386414" target="_blank" rel="noopener">eBay lacgerv0</a> <span class="muted">Elite Trainer Box, 10 packs</span></span><span class="num"><b>$23.18/pack</b> · $218.00 + $13.78 fee + $0.00 = $231.78</span></li><li><span><a href="https://www.ebay.com.au/itm/257846666165" target="_blank" rel="noopener">eBay scorp2787</a> <span class="muted">Elite Trainer Box, 10 packs</span></span><span class="num"><b>$23.39/pack</b> · $220.00 + $13.90 fee + $0.00 = $233.90</span></li></ul></details>
   
 </article>
-<article class="box top">
+<article class="box top" data-code="swsh04">
   <header>
     <div class="rank num">1</div>
     <div class="t"><span class="era">Sword &amp; Shield</span><h3>Vivid Voltage <span class="code">SWSH04</span></h3>
@@ -1008,7 +1141,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/116691089752" target="_blank" rel="noopener">eBay avanco</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$14.74/pack</b> · $499.99 + $30.70 fee + $0.00 = $530.69</span></li><li><span><a href="https://www.ebay.com.au/itm/137999391399" target="_blank" rel="noopener">eBay aus.card.king</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$14.74/pack</b> · $500.00 + $30.70 fee + $0.00 = $530.70</span></li><li><span><a href="https://www.ebay.com.au/itm/336964177531" target="_blank" rel="noopener">eBay smirk10111</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$15.36/pack</b> · $504.20 + $30.87 fee + $17.82 = $552.89</span></li><li><span><a href="https://www.ebay.com.au/itm/336698592067" target="_blank" rel="noopener">eBay calgrails</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$15.40/pack</b> · $510.00 + $31.10 fee + $13.44 = $554.54</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="swsh3.5">
   <header>
     <div class="rank num">11</div>
     <div class="t"><span class="era">Sword &amp; Shield</span><h3>Champion&#x27;s Path <span class="code">SWSH3.5</span></h3>
@@ -1021,7 +1154,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/198705532045" target="_blank" rel="noopener">eBay mist-cards</a> <span class="muted">Booster packs, 4 packs</span></span><span class="num"><b>$26.67/pack</b> · $99.99 + $6.70 fee + $0.00 = $106.69</span></li><li><span><a href="https://www.ebay.com.au/itm/306875464208" target="_blank" rel="noopener">eBay lacgerv0</a> <span class="muted">Booster packs, 4 packs</span></span><span class="num"><b>$29.00/pack</b> · $96.09 + $6.47 fee + $13.44 = $116.00</span></li><li><span><a href="https://www.ebay.com.au/itm/287428008820" target="_blank" rel="noopener">eBay cicoo-6654</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$29.08/pack</b> · $19.00 + $1.82 fee + $8.26 = $29.08</span></li><li><span><a href="https://www.ebay.com.au/itm/267843959528" target="_blank" rel="noopener">eBay necronboyz</a> <span class="muted">Elite Trainer Box, 10 packs</span></span><span class="num"><b>$29.36/pack</b> · $276.30 + $17.28 fee + $0.00 = $293.58</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="swsh03">
   <header>
     <div class="rank num">4</div>
     <div class="t"><span class="era">Sword &amp; Shield</span><h3>Darkness Ablaze <span class="code">SWSH03</span></h3>
@@ -1034,7 +1167,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/336964166992" target="_blank" rel="noopener">eBay smirk10111</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$17.13/pack</b> · $582.69 + $34.01 fee + $0.00 = $616.70</span></li><li><span><a href="https://www.ebay.com.au/itm/389590954255" target="_blank" rel="noopener">eBay zardshark90</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$17.50/pack</b> · $582.70 + $34.01 fee + $13.44 = $630.15</span></li><li><span><a href="https://www.ebay.com.au/itm/940049940073" target="_blank" rel="noopener">eBay collectors_essentials</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$17.58/pack</b> · $16.00 + $1.58 fee + $0.00 = $17.58</span></li><li><span><a href="https://www.ebay.com.au/itm/298095839646" target="_blank" rel="noopener">eBay mehungry</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$17.63/pack</b> · $599.95 + $34.70 fee + $0.00 = $634.65</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="swsh02">
   <header>
     <div class="rank num">5</div>
     <div class="t"><span class="era">Sword &amp; Shield</span><h3>Rebel Clash <span class="code">SWSH02</span></h3>
@@ -1047,7 +1180,7 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/278432161031" target="_blank" rel="noopener">eBay jon_jett</a> <span class="muted">Booster packs, 4 packs</span></span><span class="num"><b>$17.93/pack</b> · $67.00 + $4.72 fee + $0.00 = $71.72</span></li><li><span><a href="https://www.ebay.com.au/itm/236808126713" target="_blank" rel="noopener">eBay penna_5256</a> <span class="muted">Booster packs, 14 packs</span></span><span class="num"><b>$20.05/pack</b> · $250.00 + $15.70 fee + $15.00 = $280.70</span></li><li><span><a href="https://www.ebay.com.au/itm/178330436429" target="_blank" rel="noopener">eBay lowpopau</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$20.39/pack</b> · $688.00 + $38.22 fee + $8.00 = $734.22</span></li><li><span><a href="https://www.ebay.com.au/itm/147530318961" target="_blank" rel="noopener">eBay rocketcollectables</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$20.76/pack</b> · $708.21 + $39.03 fee + $0.00 = $747.24</span></li></ul></details>
   
 </article>
-<article class="box">
+<article class="box" data-code="swsh01">
   <header>
     <div class="rank num">10</div>
     <div class="t"><span class="era">Sword &amp; Shield</span><h3>Sword &amp; Shield (base) <span class="code">SWSH01</span></h3>
@@ -1058,6 +1191,21 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
   </header>
   <div class="cost num"><span>Price $16.00</span><span>eBay fee $1.58</span><span>Postage $5.00</span><span class="tot">Total $22.58</span></div>
   <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/235723897604" target="_blank" rel="noopener">eBay lewdenscollectables</a> <span class="muted">Booster packs, 4 packs</span></span><span class="num"><b>$24.02/pack</b> · $90.00 + $6.10 fee + $0.00 = $96.10</span></li><li><span><a href="https://www.ebay.com.au/itm/125233392264" target="_blank" rel="noopener">eBay teawhi89</a> <span class="muted">Booster pack, 1 pack</span></span><span class="num"><b>$27.20/pack</b> · $25.00 + $2.20 fee + $0.00 = $27.20</span></li><li><span><a href="https://www.ebay.com.au/itm/278324470790" target="_blank" rel="noopener">eBay pcbuilder-2008</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$29.65/pack</b> · $999.00 + $50.66 fee + $17.82 = $1,067.48</span></li><li><span><a href="https://www.ebay.com.au/itm/389493587504" target="_blank" rel="noopener">eBay collectdau</a> <span class="muted">Booster box, 36 packs</span></span><span class="num"><b>$29.69/pack</b> · $1,000.00 + $50.70 fee + $18.20 = $1,068.90</span></li></ul></details>
+  
+</article></div></section><section class="era-group"><div class="era-head"><h2>Other</h2>
+  <span class="muted">1 set · newest first, number = cheapest rank in era · from <b class="num">$15.03</b> per pack</span></div>
+  <div class="list">
+<article class="box top" data-code="new">
+  <header>
+    <div class="rank num">1</div>
+    <div class="t"><span class="era">Other</span><h3>Flowing Fists <span class="code">new</span></h3>
+      <span class="kind">Booster bundle · 6 packs</span>
+      <a href="https://www.ebay.com.au/itm/287579630775" target="_blank" rel="noopener">eBay pocketvaultau</a><span class="muted"> · 94 feedback, 100%</span>
+      <div class="tags"></div></div>
+    <div class="pp"><b class="num">$15.03</b><span>per pack</span></div>
+  </header>
+  <div class="cost num"><span>Price $75.00</span><span>eBay fee $5.20</span><span>Postage $10.00</span><span class="tot">Total $90.20</span></div>
+  <details><summary>Next cheapest (4)</summary><ul><li><span><a href="https://www.ebay.com.au/itm/407460603369" target="_blank" rel="noopener">eBay thesealedshelfau</a> <span class="muted">Elite Trainer Box, 9 packs</span></span><span class="num"><b>$16.95/pack</b> · $96.10 + $6.47 fee + $50.00 = $152.57</span></li><li><span><a href="https://www.ebay.com.au/itm/407460663569" target="_blank" rel="noopener">eBay thesealedshelfau</a> <span class="muted">Elite Trainer Box, 9 packs</span></span><span class="num"><b>$16.95/pack</b> · $96.10 + $6.47 fee + $50.00 = $152.57</span></li><li><span><a href="https://www.ebay.com.au/itm/407460663813" target="_blank" rel="noopener">eBay thesealedshelfau</a> <span class="muted">Elite Trainer Box, 9 packs</span></span><span class="num"><b>$16.95/pack</b> · $96.10 + $6.47 fee + $50.00 = $152.57</span></li><li><span><a href="https://www.ebay.com.au/itm/407460664613" target="_blank" rel="noopener">eBay thesealedshelfau</a> <span class="muted">Elite Trainer Box, 9 packs</span></span><span class="num"><b>$16.95/pack</b> · $96.10 + $6.47 fee + $50.00 = $152.57</span></li></ul></details>
   
 </article></div></section></div>
   <script>
@@ -1088,4 +1236,4 @@ details li { display: flex; flex-wrap: wrap; justify-content: space-between; gap
       <li>Japanese, Chinese and other non-English products, cases and multi-box lots are left out.</li>
     </ul>
   </div>
-</div><style>.apptabs{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:center;gap:8px;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));background:var(--surface,#1c1926);border-top:1px solid var(--line,#2e2a3b);font:600 14px/1 "IBM Plex Sans",system-ui,sans-serif}.apptabs a{flex:1;max-width:220px;text-align:center;padding:11px 6px;white-space:nowrap;border-radius:8px;text-decoration:none;color:var(--muted,#a29db5)}.apptabs a[aria-current]{background:var(--accent,#a995ff);color:var(--on-accent,#121019)}body{padding-bottom:72px}</style><nav class="apptabs" aria-label="Pages"><a href="./">Cards</a><a href="boxes.html" aria-current="page">Booster packs</a><a href="upc.html">30th UPC</a></nav><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script></body></html>
+</div><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script></body></html>

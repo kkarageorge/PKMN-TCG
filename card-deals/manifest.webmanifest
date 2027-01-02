@@ -1,15 +1,30 @@
 {
-  "name": "Card Deals",
-  "short_name": "Card Deals",
-  "description": "Cheapest Near Mint cards still needed for the collection, from AU sellers, landed to Rivervale WA.",
+  "name": "Bowerbird",
+  "short_name": "Bowerbird",
+  "description": "Bowerbird (Card Deals): cheapest Near Mint cards and booster packs still needed, from AU sellers, landed to Rivervale WA.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#121019",
-  "theme_color": "#121019",
+  "background_color": "#FAFAFA",
+  "theme_color": "#DDE2E8",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
