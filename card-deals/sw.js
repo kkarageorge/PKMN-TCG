@@ -1,5 +1,5 @@
 // Network first so the daily page is always fresh; the last copy opens offline.
-const CACHE = "card-deals-v2";  // bump on every look or file change
+const CACHE = "card-deals-v3";  // bump on every look or file change
 self.addEventListener("install", e => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {
@@ -14,7 +14,7 @@ self.addEventListener("fetch", e => {
 self.addEventListener("push", e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (_) { d = { body: e.data && e.data.text() }; }
-  e.waitUntil(self.registration.showNotification(d.title || "Card Deals", {
+  e.waitUntil(self.registration.showNotification(d.title || "Bowerbird", {
     body: d.body || "Today's basket is ready.", icon: "icon-192.png", badge:"badge2.png",
     tag: "daily-basket", renotify: true, data: { url: d.url || "./" } }));
 });
